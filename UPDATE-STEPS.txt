@@ -1,0 +1,5 @@
+UPDATE STEPS (website already live? do these)
+1. SUPABASE: SQL Editor > New query > paste ALL of migration.sql > Run (run ONLY ONCE). It adds 30 starter products.
+2. GITHUB: open your repository > Add file > Upload files. Drag ALL files AND the "img" folder from this zip. Commit changes. (config.js: keep your own URL and key; do not overwrite it with the empty one. Easiest: do not upload config.js from this zip.)
+3. Wait 1-2 minutes, open your website, press Ctrl+Shift+R.
+4. ADMIN > Products: replace starter photos/descriptions with your real ones. ADMIN > Website Text > Home Hero: change the 4 hero slideshow images.
