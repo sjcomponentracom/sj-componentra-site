@@ -42,7 +42,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-3">
       <a href="index.html" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center p-1.5 shadow-md">
-          <img src="logo.png" alt="SJ Componentra" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=\'text-amber-400 font-extrabold text-sm\'>SJ</span>'">
+          <img src="logo.png" alt="SJ Componentra" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-amber-400 font-extrabold text-sm\'>SJ</span>'">
         </div>
         <div class="leading-tight">
           <div class="font-extrabold text-navy text-base tracking-tight">SJ Componentra</div>
@@ -60,7 +60,7 @@
 <a href="contact.html" class="text-electric font-bold transition">Contact</a></nav>
       <div class="flex items-center gap-3">
         <a href="contact.html" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-navy to-royal hover:from-royal hover:to-electric text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shadow">Get a Quote</a>
-        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-slate-200"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg border border-slate-200" aria-label="Toggle Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
       </div>
     </div>
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 text-sm font-semibold"><a href="index.html" class="block py-2 text-slate-700 hover:text-electric">Home</a>
@@ -76,14 +76,31 @@
 
   <main class="flex-1">
   <section class="bg-gradient-to-r from-navy to-royal text-white py-14"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-xs font-bold text-amber-400 tracking-[0.2em] uppercase">Quick Contact</div><h1 class="text-4xl font-extrabold mt-2">Let's Talk About Your Requirement</h1></div></section>
-  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
-    <div class="lg:col-span-5 space-y-5">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4 text-sm">
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+    <div class="lg:col-span-5 space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3 text-sm">
         <div><div class="text-xs font-bold text-slate-400 uppercase">Phone / WhatsApp</div><a href="tel:+919220810227" class="font-bold text-navy text-base">+91 92208 10227</a></div>
         <div><div class="text-xs font-bold text-slate-400 uppercase">Email</div><a href="mailto:sales@sjcomponentra.com" class="font-bold text-navy text-base">sales@sjcomponentra.com</a></div>
-        <div><div class="text-xs font-bold text-slate-400 uppercase">Address</div><p class="text-slate-700 mt-1">SJ Componentra Private Limited, 14, Near Punjab National Bank, Barola, Sector 49, Noida, Gautam Buddha Nagar, Pillar no. 27, Uttar Pradesh – 201304</p></div>
-        <div class="pt-2 border-t border-slate-100 text-xs font-bold text-electric">GSTIN: 09ABVCS6431L1ZH</div>
+        <div><div class="text-xs font-bold text-slate-400 uppercase">Address</div><p class="text-slate-700 mt-1">14, Near Punjab National Bank, Barola, Sector 49, Noida, Pillar no. 27, Uttar Pradesh – 201304</p></div>
+        <div class="text-xs font-bold text-electric pt-2 border-t border-slate-100">GSTIN: 09ABVCS6431L1ZH</div>
       </div>
+      
+  <div class="bg-[#0B2C78] rounded-3xl p-6 text-white shadow-xl">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-xl font-extrabold">Location</h3>
+      <a href="https://www.google.com/maps/search/?api=1&query=Barola+Sector+49+Noida+201304" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-white text-[#0B2C78] text-xs font-bold px-3.5 py-2 rounded-lg hover:bg-amber-300 transition">
+        Open in Maps <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+    <div class="w-full h-64 rounded-2xl overflow-hidden bg-slate-200">
+      <iframe
+        title="SJ Componentra Noida Location"
+        src="https://maps.google.com/maps?q=Barola%20Sector%2049%20Noida%20201304&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
     </div>
     <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
       <h2 class="text-2xl font-extrabold text-navy mb-5">Request a Quotation (RFQ)</h2>
@@ -143,6 +160,6 @@
 
   <script src="config.js"></script>
   <script src="products-data.js"></script>
-  <script src="app-v4.js"></script>
+  <script src="app-v5.js"></script>
 </body>
 </html>

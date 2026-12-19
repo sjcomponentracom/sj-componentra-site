@@ -42,7 +42,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-3">
       <a href="index.html" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center p-1.5 shadow-md">
-          <img src="logo.png" alt="SJ Componentra" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=\'text-amber-400 font-extrabold text-sm\'>SJ</span>'">
+          <img src="logo.png" alt="SJ Componentra" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-amber-400 font-extrabold text-sm\'>SJ</span>'">
         </div>
         <div class="leading-tight">
           <div class="font-extrabold text-navy text-base tracking-tight">SJ Componentra</div>
@@ -60,7 +60,7 @@
 <a href="contact.html" class="text-slate-700 hover:text-electric transition">Contact</a></nav>
       <div class="flex items-center gap-3">
         <a href="contact.html" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-navy to-royal hover:from-royal hover:to-electric text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shadow">Get a Quote</a>
-        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-slate-200"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg border border-slate-200" aria-label="Toggle Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
       </div>
     </div>
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 text-sm font-semibold"><a href="index.html" class="block py-2 text-slate-700 hover:text-electric">Home</a>
@@ -76,23 +76,16 @@
 
   <main class="flex-1">
   <section class="bg-gradient-to-r from-navy to-royal text-white py-14"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-xs font-bold text-amber-400 tracking-[0.2em] uppercase">Services &amp; Line Card</div><h1 class="text-4xl font-extrabold mt-2">Sourcing &amp; Supply Solutions Built Around You</h1></div></section>
-  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-    <div class="grid sm:grid-cols-3 gap-6">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><div class="text-electric font-extrabold text-sm uppercase">Trading</div><p class="text-sm text-slate-600 mt-2">Standard component supply from genuine global and Indian brands.</p></div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><div class="text-amber-600 font-extrabold text-sm uppercase">Sourcing</div><p class="text-sm text-slate-600 mt-2">Requirement-based component procurement tailored to your drawings and specs.</p></div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><div class="text-electric font-extrabold text-sm uppercase">Managed Manufacturing</div><p class="text-sm text-slate-600 mt-2">Custom components developed through our manufacturing partner network.</p></div>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
-      <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">01. Customer-specific raw material and component sourcing</div>
-      <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">02. Supply based on drawings, specifications and samples</div>
-      <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">03. Order-based procurement and supply</div>
-      <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">04. Just-in-time (JIT) sourcing support, where feasible</div>
-      <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">05. Handling of customer-supplied materials, where applicable</div>
-      <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">06. Specialized, application-specific component sourcing</div>
-      <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">07. Customized wire harness, cable and component sourcing</div>
-      <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">08. Prototype, development and production supply support</div>
-      <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">09. Flexible sourcing solutions built around customer requirements</div>
-    </div>
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+    <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">01. Customer-specific raw material &amp; component sourcing</div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">02. Supply based on drawings, specifications &amp; samples</div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">03. Order-based procurement &amp; supply</div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">04. Just-in-time (JIT) sourcing support</div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">05. Handling of customer-supplied materials</div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">06. Specialized, application-specific sourcing</div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">07. Customized wire harness &amp; cable sourcing</div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">08. Prototype, development &amp; production support</div>
+    <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-navy">09. Flexible sourcing solutions</div>
   </section>
 </main>
 
@@ -136,6 +129,6 @@
 
   <script src="config.js"></script>
   <script src="products-data.js"></script>
-  <script src="app-v4.js"></script>
+  <script src="app-v5.js"></script>
 </body>
 </html>

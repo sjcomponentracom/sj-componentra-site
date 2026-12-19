@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <title>Admin Panel | SJ Componentra</title>
-  <meta charset="UTF-8" />
+<head><title>Admin Panel | SJ Componentra</title>  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,59 +29,34 @@
     .card-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 35px -12px rgba(11,19,43,.14); border-color: #2563EB; }
     .fade-in { animation: fadeIn .35s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-  </style>
-</head>
+  </style></head>
 <body class="bg-[#F6F8FC] text-slate-800 min-h-screen">
   <div class="bg-navy text-white px-6 py-4 flex items-center justify-between shadow">
-    <div class="flex items-center gap-3">
-      <div class="font-extrabold text-lg">SJ Componentra <span class="text-amber-400">Admin</span></div>
-    </div>
+    <div class="font-extrabold text-lg">SJ Componentra <span class="text-amber-400">Admin</span></div>
     <div class="flex items-center gap-4 text-sm">
       <a href="index.html" class="text-slate-300 hover:text-white">&larr; View Website</a>
       <button id="logout-btn" class="hidden bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg font-semibold">Logout</button>
     </div>
   </div>
-
-  <!-- LOGIN BOX -->
   <div id="login-view" class="max-w-md mx-auto mt-20 bg-white border border-slate-200 rounded-3xl p-8 shadow-lg">
     <h1 class="text-2xl font-extrabold text-navy mb-2">Admin Login</h1>
-    <p class="text-xs text-slate-500 mb-6">Sign in with your Supabase admin email &amp; password.</p>
-    <form id="login-form" class="space-y-4">
+    <form id="login-form" class="space-y-4 mt-4">
       <input name="email" type="email" required placeholder="Admin Email" class="w-full px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm">
       <input name="password" type="password" required placeholder="Password" class="w-full px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm">
       <button class="w-full bg-navy hover:bg-electric text-white font-bold py-3 rounded-xl transition">Sign In</button>
     </form>
     <div id="login-err" class="hidden mt-3 text-xs text-red-600 font-semibold"></div>
   </div>
-
-  <!-- EASY DASHBOARD -->
   <div id="dash-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid lg:grid-cols-12 gap-8">
-    <!-- ADD / EDIT PRODUCT FORM -->
     <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm h-fit">
       <h2 id="form-title" class="text-xl font-extrabold text-navy mb-4">Add New Product</h2>
       <form id="product-form" class="space-y-3 text-sm">
         <input type="hidden" name="id">
-        <div>
-          <label class="text-xs font-bold text-slate-600">Category *</label>
-          <select name="category_id" id="admin-cat-select" required class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></select>
-        </div>
-        <div>
-          <label class="text-xs font-bold text-slate-600">Product Name *</label>
-          <input name="name" required placeholder="e.g., Micro Switch, Copper Busbar" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl">
-        </div>
-        <div>
-          <label class="text-xs font-bold text-slate-600">Short Specs</label>
-          <input name="specs" placeholder="e.g., 16A, IP54, custom sizes" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl">
-        </div>
-        <div>
-          <label class="text-xs font-bold text-slate-600">Description</label>
-          <textarea name="description" rows="2" placeholder="Full product overview..." class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea>
-        </div>
-        <div>
-          <label class="text-xs font-bold text-slate-600">Key Features (one per line)</label>
-          <textarea name="features" rows="2" placeholder="OEM customization supported&#10;Test reports available" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea>
-        </div>
-        <!-- 3 IMAGE SLOTS -->
+        <div><label class="text-xs font-bold text-slate-600">Category *</label><select name="category_id" id="admin-cat-select" required class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></select></div>
+        <div><label class="text-xs font-bold text-slate-600">Product Name *</label><input name="name" required placeholder="e.g., Micro Switch" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Short Specs</label><input name="specs" placeholder="e.g., 16A, IP54" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Description</label><textarea name="description" rows="2" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea></div>
+        <div><label class="text-xs font-bold text-slate-600">Key Features (one per line)</label><textarea name="features" rows="2" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea></div>
         <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-4 space-y-2.5">
           <div class="text-xs font-extrabold text-electric uppercase">Product Images (1 to 3 Photos)</div>
           <div><label class="text-[11px] font-bold">Image 1 (Main)</label><input name="img1" type="file" accept="image/*" class="block text-xs mt-0.5"><input name="image_url" placeholder="or paste URL" class="w-full mt-1 px-2 py-1 text-xs bg-white border rounded"></div>
@@ -97,8 +70,6 @@
       </form>
       <div id="admin-status" class="hidden mt-3 text-xs font-semibold p-2.5 rounded-lg"></div>
     </div>
-
-    <!-- PRODUCTS LIST (FILTER BY CATEGORY) -->
     <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <h2 class="text-xl font-extrabold text-navy">Manage Products</h2>
@@ -107,8 +78,6 @@
       <div id="admin-products-list" class="space-y-3 max-h-[650px] overflow-y-auto pr-1"></div>
     </div>
   </div>
-
   <script src="config.js"></script>
   <script src="admin-v4.js"></script>
-</body>
-</html>
+</body></html>

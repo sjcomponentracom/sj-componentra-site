@@ -42,7 +42,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-3">
       <a href="index.html" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center p-1.5 shadow-md">
-          <img src="logo.png" alt="SJ Componentra" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=\'text-amber-400 font-extrabold text-sm\'>SJ</span>'">
+          <img src="logo.png" alt="SJ Componentra" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-amber-400 font-extrabold text-sm\'>SJ</span>'">
         </div>
         <div class="leading-tight">
           <div class="font-extrabold text-navy text-base tracking-tight">SJ Componentra</div>
@@ -60,7 +60,7 @@
 <a href="contact.html" class="text-slate-700 hover:text-electric transition">Contact</a></nav>
       <div class="flex items-center gap-3">
         <a href="contact.html" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-navy to-royal hover:from-royal hover:to-electric text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shadow">Get a Quote</a>
-        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-slate-200"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg border border-slate-200" aria-label="Toggle Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
       </div>
     </div>
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 text-sm font-semibold"><a href="index.html" class="block py-2 text-electric font-bold">Home</a>
@@ -75,6 +75,7 @@
   </header>
 
   <main class="flex-1">
+  <!-- HERO + 4-IMAGE INDUSTRIAL SLIDER -->
   <section class="relative overflow-hidden bg-gradient-to-br from-white via-[#F0F5FF] to-[#FEF9EC] border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
@@ -91,21 +92,20 @@
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="products.html" class="inline-flex items-center gap-2 bg-navy hover:bg-electric text-white font-bold px-6 py-3.5 rounded-xl transition shadow-lg">Explore Products <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
-            <a href="contact.html" class="inline-flex items-center gap-2 bg-white hover:bg-amber-50 text-navy border border-slate-300 font-bold px-6 py-3.5 rounded-xl transition">Submit an RFQ</a>
+            <a href="#rfq-section" class="inline-flex items-center gap-2 bg-white hover:bg-amber-50 text-navy border border-slate-300 font-bold px-6 py-3.5 rounded-xl transition">Submit an RFQ</a>
           </div>
         </div>
 
-        <!-- 4-IMAGE INDUSTRIAL HERO SLIDER -->
         <div class="lg:col-span-6">
           <div class="bg-white rounded-3xl border border-blue-100 shadow-2xl p-4 relative">
             <div class="absolute -top-3.5 right-5 z-10 bg-amber-400 text-navy shadow-md px-4 py-1.5 rounded-full text-xs font-extrabold">Complete Range, One Source</div>
             <div class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden bg-slate-100">
               <img id="hero-slide-img" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80" alt="Industrial Manufacturing" class="w-full h-full object-cover transition duration-500">
-              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/80 to-transparent p-4 flex items-center justify-between">
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 to-transparent p-4 flex items-center justify-between">
                 <span id="hero-slide-caption" class="text-white text-xs sm:text-sm font-bold">EV &amp; Automotive Component Manufacturing</span>
                 <div class="flex gap-1.5">
-                  <button onclick="prevHeroSlide()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-                  <button onclick="nextHeroSlide()" class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                  <button type="button" onclick="prevHeroSlide()" class="w-7 h-7 rounded-full bg-white/25 hover:bg-white/45 text-white flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                  <button type="button" onclick="nextHeroSlide()" class="w-7 h-7 rounded-full bg-white/25 hover:bg-white/45 text-white flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
                 </div>
               </div>
             </div>
@@ -132,6 +132,7 @@
     </div>
   </section>
 
+  <!-- YELLOW TICKER -->
   <div class="bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-navy py-3 overflow-hidden">
     <div class="animate-marquee font-extrabold text-sm tracking-wide flex items-center gap-12">
       <span>&#9889; Quick Quotations</span><span>&#9889; Drawing &amp; Sample-Based Sourcing</span><span>&#9889; Prototype to Bulk Supply</span><span>&#9889; Dedicated Women-Led Team</span>
@@ -139,6 +140,7 @@
     </div>
   </div>
 
+  <!-- WHY SJ COMPONENTRA -->
   <section class="py-16 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
@@ -155,16 +157,154 @@
     </div>
   </section>
 
-  <section class="py-16 bg-[#F6F8FC]">
+  <!-- ALL 11 PRODUCT CATEGORIES ON HOMEPAGE -->
+  <section id="products" class="py-16 bg-[#F6F8FC] border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-end justify-between mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
         <div>
           <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">Product Portfolio</div>
-          <h2 class="text-3xl font-extrabold text-navy mt-1">A Complete Range. One Reliable Source.</h2>
+          <h2 id="products-heading" class="text-3xl font-extrabold text-navy mt-1">A Complete Range. One Reliable Source.</h2>
+          <p id="products-subtext" class="text-sm text-slate-600 mt-1">Click any category card to see all products inside it.</p>
         </div>
-        <a href="products.html" class="hidden sm:inline-flex items-center gap-1 text-sm font-bold text-electric hover:underline">View All Categories &rarr;</a>
+        <div class="relative w-full lg:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+          <input id="product-search" type="text" placeholder="Search products..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none">
+        </div>
       </div>
-      <div id="home-categories-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="category-breadcrumb" class="hidden mb-6 flex items-center justify-between bg-white border border-blue-200 rounded-xl px-4 py-3 shadow-sm">
+        <button type="button" id="back-to-categories" class="inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-electric"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to All Categories</button>
+        <span id="active-category-badge" class="text-xs font-bold uppercase text-electric bg-blue-50 px-3 py-1 rounded-full"></span>
+      </div>
+      <div id="domain-filters" class="flex flex-wrap gap-2 mb-8">
+        <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-navy text-white">All Categories</button>
+        <button type="button" data-filter="mechanical" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700">Mechanical &amp; Hardware</button>
+        <button type="button" data-filter="ev" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700">EV &amp; Battery</button>
+        <button type="button" data-filter="electrical" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700">Wires, Connectors &amp; Electrical</button>
+      </div>
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT US + WOMEN-LED LEADERSHIP -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">About Us</div>
+          <h2 class="text-3xl font-extrabold text-navy">Your Trusted B2B Sourcing &amp; Supply Partner</h2>
+          <p class="text-slate-600 leading-relaxed">SJ Componentra Private Limited is a B2B sourcing and supply solutions company serving OEMs and industries across the automotive, EV &amp; battery, home appliance, electrical &amp; electronics and industrial sectors.</p>
+          <p class="text-slate-600 leading-relaxed">Through <strong class="text-navy">Trading, Sourcing and Managed Manufacturing</strong>, we deliver standard and customized components based on your drawings, samples, specifications and application requirements. Led by a dedicated women-led team from our Noida office, we are built for one thing: your long-term success.</p>
+          <a href="about.html" class="inline-flex items-center gap-1 text-sm font-bold text-electric hover:underline">Read Full About Us &rarr;</a>
+        </div>
+        <div class="lg:col-span-5 grid gap-4">
+          <div class="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6"><h3 class="font-extrabold text-navy">Mission Statement</h3><p class="text-sm text-slate-600 mt-1.5">To connect customer requirements with reliable sourcing and supply solutions through responsive service, quality-focused supply and long-term partnerships.</p></div>
+          <div class="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6"><h3 class="font-extrabold text-navy">Vision Statement</h3><p class="text-sm text-slate-600 mt-1.5">To be a trusted and preferred B2B partner for component sourcing, supply and managed manufacturing across the automotive, EV, battery, electrical and industrial sectors.</p></div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-4 text-center card-lift">
+          <div class="h-48 bg-slate-200 rounded-xl overflow-hidden mb-3"><img src="img/team-soniya.jpg" alt="Soniya Chaudhary" class="w-full h-full object-cover object-top" onerror="this.style.display='none'"></div>
+          <div class="font-bold text-navy">Soniya Chaudhary</div><div class="text-xs text-slate-500">Sourcing Department</div>
+        </div>
+        <div class="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-4 text-center card-lift">
+          <div class="h-48 bg-slate-200 rounded-xl overflow-hidden mb-3"><img src="img/team-ruchi.jpg" alt="Ruchi Chauhan" class="w-full h-full object-cover object-top" onerror="this.style.display='none'"></div>
+          <div class="font-bold text-navy">Ruchi Chauhan</div><div class="text-xs text-slate-500">Sales &amp; Marketing</div>
+        </div>
+        <div class="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-4 text-center card-lift">
+          <div class="h-48 bg-slate-200 rounded-xl overflow-hidden mb-3"><img src="img/team-arjoo.jpg" alt="Arjoo Chaudhary" class="w-full h-full object-cover object-top" onerror="this.style.display='none'"></div>
+          <div class="font-bold text-navy">Arjoo Chaudhary</div><div class="text-xs text-slate-500">HR &amp; Admin</div>
+        </div>
+        <div class="bg-navy text-white rounded-2xl p-6 flex flex-col justify-between">
+          <div><h3 class="text-lg font-extrabold mb-2">Our Belief</h3><p class="text-xs text-slate-200 leading-relaxed">We believe in empowering women through teamwork, dedication and equal opportunity.</p></div>
+          <p class="text-amber-400 font-semibold italic text-xs mt-4">Growing together, creating opportunity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINE CARD & 9 SERVICES -->
+  <section class="py-16 bg-[#F6F8FC] border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div class="bg-gradient-to-r from-navy to-royal text-white rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="text-xs font-bold text-amber-400 uppercase tracking-[0.2em]">Line Card</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">One partner for mechanical, EV &amp; battery and electrical components, backed by leading global and Indian brands.</h2>
+        </div>
+        <a href="#rfq-section" class="shrink-0 bg-amber-400 hover:bg-amber-300 text-navy font-extrabold px-6 py-3 rounded-xl text-sm">Request Line Card (PDF)</a>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 font-semibold text-navy">01. Customer-specific raw material &amp; component sourcing</div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 font-semibold text-navy">02. Supply based on drawings, specs &amp; samples</div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 font-semibold text-navy">03. Order-based procurement &amp; supply</div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 font-semibold text-navy">04. Just-in-time (JIT) sourcing support</div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 font-semibold text-navy">05. Handling of customer-supplied materials</div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 font-semibold text-navy">06. Specialized, application-specific sourcing</div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 font-semibold text-navy">07. Customized wire harness &amp; cable sourcing</div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 font-semibold text-navy">08. Prototype, development &amp; production support</div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 font-semibold text-navy">09. Flexible sourcing solutions</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13-STEP PROCESS -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">How We Work</div>
+        <h2 class="text-3xl font-extrabold text-navy mt-1">A Clear 13-Step Process</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6"><div class="text-xs font-extrabold text-electric uppercase">Phase 1 &bull; Steps 1–5</div><h3 class="font-bold text-navy text-lg mt-1">Quotation</h3><ul class="text-xs text-slate-600 mt-3 space-y-1 list-disc list-inside"><li>Customer sends RFQ</li><li>SJ sends RFQ to supplier</li><li>Supplier shares quote</li><li>SJ sends quote to customer</li><li>Price finalization</li></ul></div>
+        <div class="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6"><div class="text-xs font-extrabold text-amber-600 uppercase">Phase 2 &bull; Steps 6–7</div><h3 class="font-bold text-navy text-lg mt-1">Ordering</h3><ul class="text-xs text-slate-600 mt-3 space-y-1 list-disc list-inside"><li>Customer issues PO to SJ</li><li>SJ issues PO to supplier</li></ul></div>
+        <div class="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6"><div class="text-xs font-extrabold text-electric uppercase">Phase 3 &bull; Steps 8–10</div><h3 class="font-bold text-navy text-lg mt-1">Supply</h3><ul class="text-xs text-slate-600 mt-3 space-y-1 list-disc list-inside"><li>Supplier dispatches to SJ</li><li>Material received at SJ</li><li>Dispatched to customer</li></ul></div>
+        <div class="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6"><div class="text-xs font-extrabold text-amber-600 uppercase">Phase 4 &bull; Steps 11–13</div><h3 class="font-bold text-navy text-lg mt-1">Payment</h3><ul class="text-xs text-slate-600 mt-3 space-y-1 list-disc list-inside"><li>Invoice raised to customer</li><li>Customer pays SJ</li><li>SJ pays supplier</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT + LOCATION MAP + RFQ FORM -->
+  <section id="rfq-section" class="py-16 bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <div class="text-xs font-bold text-amber-400 tracking-[0.2em] uppercase">Quick Contact</div>
+          <h2 class="text-3xl font-extrabold mt-1">Let's Talk About Your Requirement</h2>
+          <p class="text-sm text-slate-300 mt-3">+91 92208 10227 &bull; sales@sjcomponentra.com<br>14, Near Punjab National Bank, Barola, Sector 49, Noida – 201304<br><span class="text-amber-400 font-bold">GSTIN: 09ABVCS6431L1ZH</span></p>
+        </div>
+        
+  <div class="bg-[#0B2C78] rounded-3xl p-6 text-white shadow-xl">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-xl font-extrabold">Location</h3>
+      <a href="https://www.google.com/maps/search/?api=1&query=Barola+Sector+49+Noida+201304" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-white text-[#0B2C78] text-xs font-bold px-3.5 py-2 rounded-lg hover:bg-amber-300 transition">
+        Open in Maps <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+    <div class="w-full h-64 rounded-2xl overflow-hidden bg-slate-200">
+      <iframe
+        title="SJ Componentra Noida Location"
+        src="https://maps.google.com/maps?q=Barola%20Sector%2049%20Noida%20201304&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+      </div>
+      <div class="lg:col-span-7 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <h3 class="text-xl font-extrabold text-navy mb-4">Request a Quotation (RFQ)</h3>
+        <form id="rfq-form" class="grid sm:grid-cols-2 gap-4">
+          <input name="name" required placeholder="Your Name *" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm">
+          <input name="company" placeholder="Company Name" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm">
+          <input name="phone" required placeholder="Phone / WhatsApp *" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm">
+          <input name="email" type="email" required placeholder="Work Email *" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm">
+          <select name="product" id="rfq-product-select" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm"></select>
+          <input name="quantity" placeholder="Approx. Quantity" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm">
+          <textarea name="message" rows="3" placeholder="Share drawing/spec details..." class="sm:col-span-2 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm"></textarea>
+          <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-600 mb-1">Attach Drawing / Sample / Spec (Optional)</label><input name="file" type="file" class="text-xs"></div>
+          <button type="submit" id="rfq-submit-btn" class="sm:col-span-2 bg-amber-400 hover:bg-amber-500 text-navy font-extrabold py-3.5 rounded-xl transition">Submit RFQ</button>
+        </form>
+        <div id="rfq-status" class="hidden mt-4 p-3 rounded-lg text-sm font-semibold"></div>
+      </div>
     </div>
   </section>
 </main>
@@ -209,6 +349,6 @@
 
   <script src="config.js"></script>
   <script src="products-data.js"></script>
-  <script src="app-v4.js"></script>
+  <script src="app-v5.js"></script>
 </body>
 </html>

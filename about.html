@@ -42,7 +42,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-3">
       <a href="index.html" class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center p-1.5 shadow-md">
-          <img src="logo.png" alt="SJ Componentra" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=\'text-amber-400 font-extrabold text-sm\'>SJ</span>'">
+          <img src="logo.png" alt="SJ Componentra" class="w-full h-full object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-amber-400 font-extrabold text-sm\'>SJ</span>'">
         </div>
         <div class="leading-tight">
           <div class="font-extrabold text-navy text-base tracking-tight">SJ Componentra</div>
@@ -60,7 +60,7 @@
 <a href="contact.html" class="text-slate-700 hover:text-electric transition">Contact</a></nav>
       <div class="flex items-center gap-3">
         <a href="contact.html" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-navy to-royal hover:from-royal hover:to-electric text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shadow">Get a Quote</a>
-        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-slate-200"><i data-lucide="menu" class="w-5 h-5"></i></button>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg border border-slate-200" aria-label="Toggle Menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
       </div>
     </div>
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 text-sm font-semibold"><a href="index.html" class="block py-2 text-slate-700 hover:text-electric">Home</a>
@@ -75,76 +75,24 @@
   </header>
 
   <main class="flex-1">
-  <section class="bg-gradient-to-r from-navy to-royal text-white py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-xs font-bold text-amber-400 tracking-[0.2em] uppercase">About Us</div>
-      <h1 class="text-4xl font-extrabold mt-2">Your Trusted B2B Sourcing &amp; Supply Partner</h1>
-      <p class="text-slate-200 max-w-3xl mt-3 text-base">Trading &bull; Sourcing &bull; Managed Manufacturing — built for OEMs and industries across India.</p>
-    </div>
-  </section>
-  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+  <section class="bg-gradient-to-r from-navy to-royal text-white py-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-xs font-bold text-amber-400 tracking-[0.2em] uppercase">About Us</div><h1 class="text-4xl font-extrabold mt-2">Your Trusted B2B Sourcing &amp; Supply Partner</h1></div></section>
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
     <div class="grid lg:grid-cols-12 gap-10 items-start">
-      <div class="lg:col-span-7 space-y-4 bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+      <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-8 space-y-4 shadow-sm">
         <h2 class="text-2xl font-extrabold text-navy">Company Overview</h2>
         <p class="text-slate-600 leading-relaxed">SJ Componentra Private Limited is a B2B sourcing and supply solutions company serving OEMs and industries across the automotive, EV &amp; battery, home appliance, electrical &amp; electronics and industrial sectors.</p>
         <p class="text-slate-600 leading-relaxed">Through <strong class="text-navy">Trading, Sourcing and Managed Manufacturing</strong>, we deliver standard and customized components based on your drawings, samples, specifications and application requirements. Led by a dedicated women-led team from our Noida office, we are built for one thing: your long-term success.</p>
-        <p class="text-amber-700 font-semibold italic">Growing together, creating opportunity.</p>
       </div>
       <div class="lg:col-span-5 grid gap-4">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h3 class="font-extrabold text-navy text-lg">Mission Statement</h3><p class="text-sm text-slate-600 mt-2">To connect customer requirements with reliable sourcing and supply solutions through responsive service, quality-focused supply and long-term partnerships.</p></div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h3 class="font-extrabold text-navy text-lg">Vision Statement</h3><p class="text-sm text-slate-600 mt-2">To be a trusted and preferred B2B partner for component sourcing, supply and managed manufacturing across the automotive, EV, battery, electrical and industrial sectors.</p></div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h3 class="font-extrabold text-navy">Mission Statement</h3><p class="text-sm text-slate-600 mt-2">To connect customer requirements with reliable sourcing and supply solutions through responsive service, quality-focused supply and long-term partnerships.</p></div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h3 class="font-extrabold text-navy">Vision Statement</h3><p class="text-sm text-slate-600 mt-2">To be a trusted and preferred B2B partner for component sourcing, supply and managed manufacturing across the automotive, EV, battery, electrical and industrial sectors.</p></div>
       </div>
     </div>
-
-    <!-- WOMEN-LED LEADERSHIP (Matches image_1c8c68.jpg) -->
-    <div>
-      <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">01 &bull; About Us</div>
-      <h2 class="text-3xl font-extrabold text-navy mt-1">Women-Led Leadership</h2>
-      <p class="text-slate-600 text-sm mt-1 mb-8">Driven by women entrepreneurs committed to building a sustainable business.</p>
-      <div class="grid md:grid-cols-4 gap-6">
-        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm card-lift text-center p-4">
-          <div class="h-56 bg-slate-100 rounded-xl overflow-hidden mb-4">
-            <img src="img/team-soniya.jpg" alt="Soniya Chaudhary" class="w-full h-full object-cover object-top" onerror="this.parentElement.innerHTML='<div class=\'h-full flex items-center justify-center text-navy font-extrabold text-2xl\'>SC</div>'">
-          </div>
-          <div class="font-bold text-navy text-lg">Soniya Chaudhary</div>
-          <div class="text-xs text-slate-500 font-semibold mt-0.5">Sourcing Department</div>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm card-lift text-center p-4">
-          <div class="h-56 bg-slate-100 rounded-xl overflow-hidden mb-4">
-            <img src="img/team-ruchi.jpg" alt="Ruchi Chauhan" class="w-full h-full object-cover object-top" onerror="this.parentElement.innerHTML='<div class=\'h-full flex items-center justify-center text-navy font-extrabold text-2xl\'>RC</div>'">
-          </div>
-          <div class="font-bold text-navy text-lg">Ruchi Chauhan</div>
-          <div class="text-xs text-slate-500 font-semibold mt-0.5">Sales &amp; Marketing Department</div>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm card-lift text-center p-4">
-          <div class="h-56 bg-slate-100 rounded-xl overflow-hidden mb-4">
-            <img src="img/team-arjoo.jpg" alt="Arjoo Chaudhary" class="w-full h-full object-cover object-top" onerror="this.parentElement.innerHTML='<div class=\'h-full flex items-center justify-center text-navy font-extrabold text-2xl\'>AC</div>'">
-          </div>
-          <div class="font-bold text-navy text-lg">Arjoo Chaudhary</div>
-          <div class="text-xs text-slate-500 font-semibold mt-0.5">HR &amp; Admin Department</div>
-        </div>
-        <div class="bg-navy text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg">
-          <div>
-            <div class="w-10 h-10 rounded-full bg-amber-400 text-navy flex items-center justify-center font-bold mb-4"><i data-lucide="users" class="w-5 h-5"></i></div>
-            <h3 class="text-xl font-extrabold mb-3">Our Belief</h3>
-            <p class="text-sm text-slate-200 leading-relaxed">We believe in empowering women through teamwork, dedication and equal opportunity.</p>
-            <p class="text-sm text-slate-200 leading-relaxed mt-3">As we grow, we aim to inspire more women to become confident, independent entrepreneurs.</p>
-          </div>
-          <p class="text-amber-400 font-semibold italic text-sm mt-6">Growing together, creating opportunity.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="bg-white border border-slate-200 rounded-3xl p-8">
-      <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">Quality Policy</div>
-      <h2 class="text-2xl font-extrabold text-navy mt-1 mb-4">Quality is not a checkpoint. It is a commitment.</h2>
-      <ul class="grid sm:grid-cols-2 gap-3 text-sm text-slate-700 list-disc list-inside">
-        <li>Sourcing from reliable partners to agreed quality standards</li>
-        <li>Ensuring specification compliance, material suitability and product consistency</li>
-        <li>Providing certificates, test reports and compliance documents, where applicable</li>
-        <li>Delivering on time with clear, responsive communication</li>
-        <li>Protecting the confidentiality of our suppliers, partners and commercial arrangements</li>
-      </ul>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 text-center card-lift"><div class="h-56 bg-slate-100 rounded-xl overflow-hidden mb-4"><img src="img/team-soniya.jpg" alt="Soniya Chaudhary" class="w-full h-full object-cover object-top" onerror="this.style.display='none'"></div><div class="font-bold text-navy text-lg">Soniya Chaudhary</div><div class="text-xs text-slate-500 font-semibold">Sourcing Department</div></div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 text-center card-lift"><div class="h-56 bg-slate-100 rounded-xl overflow-hidden mb-4"><img src="img/team-ruchi.jpg" alt="Ruchi Chauhan" class="w-full h-full object-cover object-top" onerror="this.style.display='none'"></div><div class="font-bold text-navy text-lg">Ruchi Chauhan</div><div class="text-xs text-slate-500 font-semibold">Sales &amp; Marketing Department</div></div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 text-center card-lift"><div class="h-56 bg-slate-100 rounded-xl overflow-hidden mb-4"><img src="img/team-arjoo.jpg" alt="Arjoo Chaudhary" class="w-full h-full object-cover object-top" onerror="this.style.display='none'"></div><div class="font-bold text-navy text-lg">Arjoo Chaudhary</div><div class="text-xs text-slate-500 font-semibold">HR &amp; Admin Department</div></div>
+      <div class="bg-navy text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg"><div><h3 class="text-xl font-extrabold mb-3">Our Belief</h3><p class="text-sm text-slate-200 leading-relaxed">We believe in empowering women through teamwork, dedication and equal opportunity.</p></div><p class="text-amber-400 font-semibold italic text-sm mt-6">Growing together, creating opportunity.</p></div>
     </div>
   </section>
 </main>
@@ -189,6 +137,6 @@
 
   <script src="config.js"></script>
   <script src="products-data.js"></script>
-  <script src="app-v4.js"></script>
+  <script src="app-v5.js"></script>
 </body>
 </html>
