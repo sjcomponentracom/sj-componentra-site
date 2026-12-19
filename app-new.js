@@ -1,16 +1,11 @@
-const FALLBACK_CATEGORIES = [
-  { id: 1, domain: 'mechanical', name: 'Fasteners & Hardware', slug: 'fasteners', description: 'Screws, bolts, nuts, washers, rivets, anchors, clips, spacers, studs, weld screws & self-clinching fasteners.', image_url: 'img/cat-1.jpg' },
-  { id: 2, domain: 'mechanical', name: 'Rubber, Plastic & Sheet Metal', slug: 'rubber-plastic-sheet-metal', description: 'Grommets, bushes, boots, custom moulded parts, PVC/silicone tubing, washers, springs & fabricated parts.', image_url: 'img/cat-2.jpg' },
-  { id: 3, domain: 'ev', name: 'EV Components (2W, 3W & 4W)', slug: 'ev-battery', description: 'Instrument clusters, controllers, chargers, DC-DC converters, hub/mid-drive motors, GPS trackers, throttles & lighting.', image_url: 'img/cat-3.jpg' },
-  { id: 4, domain: 'ev', name: 'EV Battery Components', slug: 'battery-insulation', description: 'Thermal insulation sheets, heat shields, cell insulators, BMS harnesses, enclosures, contactors & IP-rated cable glands.', image_url: 'img/cat-4.jpg' },
-  { id: 5, domain: 'ev', name: 'EV Busbar Solutions', slug: 'ev-busbars', description: 'Aluminium, copper, flexible (laminated/braided), cable & NMC cell busbars, plus heat sink solutions.', image_url: 'img/cat-10.jpg' },
-  { id: 6, domain: 'electrical', name: 'Wires & Cables', slug: 'wires-cables', description: 'Automotive, EV HV, multicore, shielded & appliance wires (PTFE, ETFE, silicone, XLPE; UL/IEC/IS 694).', image_url: 'img/cat-5.jpg' },
-  { id: 7, domain: 'electrical', name: 'Terminals, Connectors & Seals', slug: 'terminals-connectors', description: 'Connectors, terminals, seals & EV charging sockets from Aptiv, Molex, TE, Amphenol, Yazaki & Sumitomo.', image_url: 'img/cat-6.jpg' },
-  { id: 8, domain: 'electrical', name: 'Fuse Boxes, Fuses & Relays', slug: 'fuses-relays', description: 'Micro, mini, ATO/ATC & maxi fuses, automotive fuse boxes, inline holders, relays & flashers.', image_url: 'img/cat-7.jpg' },
-  { id: 9, domain: 'electrical', name: 'Switches', slug: 'switches', description: 'Micro switches, rocker switches, push buttons, indicator lamps & emergency stop switches.', image_url: 'img/cat-8.jpg' },
-  { id: 10, domain: 'electrical', name: 'Electrical Protection & Plastics', slug: 'electrical-protection', description: 'Busbar sleeves, heat shrink & dual-wall tubing, braided/fibreglass sleeving, spiral wraps, cable ties & spacers.', image_url: 'img/cat-8.jpg' },
-  { id: 11, domain: 'electrical', name: 'Wire Harness & Power Cords', slug: 'harness-power-cords', description: 'EV LV/HV harness, automotive harness, home appliance harness & power/USB/HDMI cords with custom lengths.', image_url: 'img/cat-9.jpg' }
-];
+let activeCategoryId = null;
+let currentFilter = 'all';
+
+const sb = (window.supabase && window.SJ_CONFIG)
+  ? window.supabase.createClient(window.SJ_CONFIG.url, window.SJ_CONFIG.key)
+  : null;
+
+let catalog = [...(window.SJ_CATALOG || [])];
 
 function inferDomain(slug = '', name = '') {
   const s = (slug + ' ' + name).toLowerCase();
@@ -19,121 +14,203 @@ function inferDomain(slug = '', name = '') {
   return 'electrical';
 }
 
-const sb = (window.supabase && window.SJ_CONFIG)
-  ? window.supabase.createClient(window.SJ_CONFIG.url, window.SJ_CONFIG.key)
-  : null;
+function attach3DTilt() {
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.onmousemove = (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-4px)`;
+    };
+    card.onmouseleave = () => { card.style.transform = ''; };
+  });
+}
 
-let allCategories = [...FALLBACK_CATEGORIES];
-let currentFilter = 'all';
+async function syncWithSupabase() {
+  if (!sb) return;
+  try {
+    const [{ data: dbCats }, { data: dbProds }] = await Promise.all([
+      sb.from('categories').select('*').eq('visible', true).order('sort'),
+      sb.from('products').select('*').eq('visible', true).order('sort')
+    ]);
+    if (dbCats && dbCats.length > 0) {
+      const merged = dbCats.map(c => {
+        const local = catalog.find(x => x.slug === c.slug || x.name.toLowerCase() === c.name.toLowerCase());
+        const liveItems = (dbProds || []).filter(p => p.category_id === c.id).map(p => ({
+          name: p.name,
+          spec: p.specs || p.description || 'Standard & custom supply',
+          image_url: p.image_url || null
+        }));
+        return {
+          id: c.id,
+          domain: inferDomain(c.slug, c.name),
+          name: c.name,
+          slug: c.slug,
+          image_url: c.image_url || local?.image_url || 'img/cat-1.jpg',
+          description: c.description || local?.description || '',
+          items: liveItems.length > 0 ? liveItems : (local?.items || [])
+        };
+      });
+      if (!merged.some(x => (x.slug || '').includes('switch'))) {
+        const sw = (window.SJ_CATALOG || []).find(x => x.slug === 'switches');
+        if (sw) merged.push(sw);
+      }
+      catalog = merged;
+      renderDropdown();
+      renderView();
+    }
+  } catch (e) {
+    console.warn('Supabase sync skipped, using local catalog:', e);
+  }
+}
 
 function renderDropdown() {
   const dd = document.getElementById('nav-products-dropdown');
   const sel = document.getElementById('rfq-product-select');
   if (dd) {
-    dd.innerHTML = allCategories.map(c =>
-      `<a href="#products" onclick="openCategoryModal(${c.id})" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700 rounded-lg">${c.name}</a>`
+    dd.innerHTML = catalog.map(c =>
+      `<a href="#products" onclick="openCategory(${c.id})" class="flex items-center justify-between px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-electric rounded-lg">
+        <span>${c.name}</span>
+        <span class="text-[10px] text-slate-400">${c.items.length}</span>
+      </a>`
     ).join('');
   }
   if (sel) {
-    sel.innerHTML = `<option value="">Select Product Category</option>` +
-      allCategories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+    sel.innerHTML = `<option value="">Select Product / Category</option>` +
+      catalog.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
   }
 }
 
-function renderProducts() {
+window.openCategory = function(id) {
+  activeCategoryId = id;
+  renderView();
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+window.closeCategory = function() {
+  activeCategoryId = null;
+  document.getElementById('product-search').value = '';
+  renderView();
+};
+
+window.preselectProduct = function(name) {
+  const sel = document.getElementById('rfq-product-select');
+  if (sel) {
+    const opt = Array.from(sel.options).find(o => o.value === name);
+    if (!opt) sel.add(new Option(name, name, true, true));
+    else sel.value = name;
+  }
+};
+
+function renderView() {
   const grid = document.getElementById('products-grid');
-  const query = (document.getElementById('product-search')?.value || '').toLowerCase();
-  const filtered = allCategories.filter(c => {
+  const breadcrumb = document.getElementById('category-breadcrumb');
+  const filters = document.getElementById('domain-filters');
+  const heading = document.getElementById('products-heading');
+  const subtext = document.getElementById('products-subtext');
+  const badge = document.getElementById('active-category-badge');
+  const query = (document.getElementById('product-search')?.value || '').toLowerCase().trim();
+
+  if (activeCategoryId !== null) {
+    const cat = catalog.find(c => c.id === activeCategoryId);
+    if (!cat) { activeCategoryId = null; return renderView(); }
+    breadcrumb.classList.remove('hidden');
+    filters.classList.add('hidden');
+    heading.textContent = cat.name;
+    subtext.textContent = cat.description;
+    badge.textContent = `${cat.items.length} Products`;
+
+    const items = cat.items.filter(it =>
+      !query || it.name.toLowerCase().includes(query) || (it.spec || '').toLowerCase().includes(query)
+    );
+
+    grid.innerHTML = items.map((it, idx) => `
+      <div class="tilt-card bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+        ${it.image_url ? `
+          <div class="h-44 bg-gradient-to-br from-slate-50 to-blue-50/40 flex items-center justify-center p-2 border-b border-slate-100">
+            <img src="${it.image_url}" alt="${it.name}" class="w-full h-full object-contain rounded-lg" onerror="this.parentElement.style.display='none'">
+          </div>` : ''}
+        <div class="p-6 flex-1 flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <span class="text-[11px] font-extrabold text-electric bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${cat.name}</span>
+          </div>
+          <h3 class="font-bold text-navy text-lg mt-4">${it.name}</h3>
+          <p class="text-sm text-slate-600 mt-2 flex-1 leading-relaxed">${it.spec || ''}</p>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Custom &amp; Standard</span>
+            <a href="#contact" onclick="preselectProduct('${cat.name.replace(/'/g, "\'")} - ${it.name.replace(/'/g, "\'")}')" class="text-xs font-bold bg-navy hover:bg-electric text-white px-3.5 py-2 rounded-lg transition">Get Quote &rarr;</a>
+          </div>
+        </div>
+      </div>
+    `).join('') || `<div class="col-span-full text-center py-12 text-slate-500">No products match "${query}".</div>`;
+
+    attach3DTilt();
+    if (window.lucide) lucide.createIcons();
+    return;
+  }
+
+  breadcrumb.classList.add('hidden');
+  filters.classList.remove('hidden');
+  heading.textContent = 'A Complete Range. One Reliable Source.';
+  subtext.textContent = 'Click any category card below to browse every product inside it.';
+
+  const filteredCats = catalog.filter(c => {
     const matchDomain = currentFilter === 'all' || c.domain === currentFilter;
-    const matchSearch = !query || c.name.toLowerCase().includes(query) || (c.description || '').toLowerCase().includes(query);
+    const matchSearch = !query ||
+      c.name.toLowerCase().includes(query) ||
+      (c.description || '').toLowerCase().includes(query) ||
+      c.items.some(i => i.name.toLowerCase().includes(query) || (i.spec || '').toLowerCase().includes(query));
     return matchDomain && matchSearch;
   });
 
-  grid.innerHTML = filtered.map(c => `
-    <div class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:shadow-lg transition flex flex-col">
-      <div class="h-44 bg-slate-100 overflow-hidden relative flex items-center justify-center">
-        <img src="${c.image_url || 'img/cat-1.jpg'}" alt="${c.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-slate-400 text-xs font-semibold\'>Add ${c.image_url || 'image'}</span>'">
-        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full text-slate-800 border border-slate-200">
+  grid.innerHTML = filteredCats.map(c => `
+    <div onclick="openCategory(${c.id})" class="tilt-card cursor-pointer group bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+      <div class="h-44 bg-gradient-to-br from-slate-100 to-blue-50 overflow-hidden relative flex items-center justify-center">
+        <img src="${c.image_url}" alt="${c.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'text-slate-400 text-xs font-semibold\'>${c.name}</span>'">
+        <span class="absolute top-3 left-3 bg-white/95 backdrop-blur text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full text-navy border border-slate-200 shadow-sm">
           ${c.domain === 'mechanical' ? 'Mechanical & Hardware' : c.domain === 'ev' ? 'EV & Battery' : 'Electrical'}
+        </span>
+        <span class="absolute bottom-3 right-3 bg-navy/90 text-amber-400 text-[11px] font-bold px-2.5 py-1 rounded-full shadow">
+          ${c.items.length} Products
         </span>
       </div>
       <div class="p-5 flex-1 flex flex-col">
-        <h3 class="font-bold text-slate-900 text-lg">${c.name}</h3>
-        <p class="text-sm text-slate-600 mt-2 flex-1 leading-relaxed">${c.description || ''}</p>
-        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
-          <button onclick="openCategoryModal(${c.id})" class="text-sm font-bold text-amber-600 hover:text-amber-700">View Details &rarr;</button>
-          <a href="#contact" onclick="preselectCategory('${c.name.replace(/'/g, "\'")}')" class="text-xs font-bold bg-slate-900 hover:bg-amber-400 hover:text-slate-900 text-white px-3 py-1.5 rounded-lg transition">Get Quote</a>
+        <h3 class="font-bold text-navy text-lg group-hover:text-electric transition">${c.name}</h3>
+        <p class="text-sm text-slate-600 mt-1.5 flex-1 leading-relaxed">${c.description}</p>
+        <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-electric">
+          <span>View All Products</span>
+          <span class="group-hover:translate-x-1 transition">&rarr;</span>
         </div>
       </div>
     </div>
   `).join('');
-}
 
-window.preselectCategory = function(name) {
-  const sel = document.getElementById('rfq-product-select');
-  if (sel) sel.value = name;
-};
-
-window.openCategoryModal = function(id) {
-  const c = allCategories.find(x => x.id === id);
-  if (!c) return;
-  document.getElementById('modal-content').innerHTML = `
-    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">${c.domain}</span>
-    <h3 class="text-2xl font-extrabold text-slate-900 mt-1">${c.name}</h3>
-    <div class="w-full h-48 bg-slate-100 rounded-xl mt-4 overflow-hidden flex items-center justify-center">
-      <img src="${c.image_url || 'img/cat-1.jpg'}" class="w-full h-full object-cover" onerror="this.style.display='none'">
-    </div>
-    <p class="text-sm text-slate-600 mt-4 leading-relaxed">${c.description || ''}</p>
-    <div class="mt-6 flex gap-3">
-      <a href="#contact" onclick="document.getElementById('product-modal').classList.add('hidden'); preselectCategory('${c.name.replace(/'/g, "\'")}')" class="flex-1 text-center bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold py-2.5 rounded-xl text-sm">Request Quote for This Category</a>
-    </div>
-  `;
-  document.getElementById('product-modal').classList.remove('hidden');
-};
-
-async function loadFromSupabase() {
-  if (!sb) return;
-  try {
-    const { data, error } = await sb.from('categories').select('*').eq('visible', true).order('sort');
-    if (!error && data && data.length > 0) {
-      allCategories = data.map(c => ({ ...c, domain: inferDomain(c.slug, c.name) }));
-      if (!allCategories.some(c => c.slug === 'switches')) {
-        allCategories.push(FALLBACK_CATEGORIES.find(c => c.slug === 'switches'));
-      }
-      renderDropdown();
-      renderProducts();
-    }
-  } catch (e) {
-    console.warn('Using fallback categories:', e);
-  }
+  attach3DTilt();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  lucide.createIcons();
+  if (window.lucide) lucide.createIcons();
   renderDropdown();
-  renderProducts();
-  loadFromSupabase();
+  renderView();
+  syncWithSupabase();
 
   document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
     document.getElementById('mobile-menu').classList.toggle('hidden');
   });
-
-  document.getElementById('close-modal')?.addEventListener('click', () => {
-    document.getElementById('product-modal').classList.add('hidden');
-  });
-
-  document.getElementById('product-search')?.addEventListener('input', renderProducts);
+  document.getElementById('back-to-categories')?.addEventListener('click', closeCategory);
+  document.getElementById('product-search')?.addEventListener('input', renderView);
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('bg-slate-900', 'text-white');
-        b.classList.add('bg-slate-100', 'text-slate-700');
+        b.classList.remove('bg-navy', 'text-white', 'shadow-sm');
+        b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
       });
-      btn.classList.add('bg-slate-900', 'text-white');
-      btn.classList.remove('bg-slate-100', 'text-slate-700');
+      btn.classList.add('bg-navy', 'text-white', 'shadow-sm');
+      btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
       currentFilter = btn.dataset.filter;
-      renderProducts();
+      renderView();
     });
   });
 
@@ -179,7 +256,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
       status.className = 'mt-4 p-3 rounded-lg text-sm font-semibold bg-red-50 text-red-700 border border-red-200';
       status.textContent = 'Could not submit right now. Please WhatsApp or email us directly.';
-      console.error(err);
     } finally {
       btn.disabled = false;
       btn.textContent = 'Submit RFQ';

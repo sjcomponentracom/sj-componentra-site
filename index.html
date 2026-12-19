@@ -16,138 +16,150 @@
         extend: {
           fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
           colors: {
-            brand: {
-              amber: '#EAB308',
-              gold: '#D97706',
-              dark: '#0F172A',
-              slate: '#1E293B',
-              light: '#F8FAFC'
-            }
+            navy: '#0B132B',
+            royal: '#1D4ED8',
+            electric: '#2563EB',
+            amber: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' }
           }
         }
       }
     }
   </script>
   <style>
-    @keyframes marquee {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
+    @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    @keyframes float3d {
+      0%, 100% { transform: translateY(0px) rotateX(2deg) rotateY(-3deg); }
+      50% { transform: translateY(-10px) rotateX(-1deg) rotateY(2deg); }
     }
-    .animate-marquee {
-      display: flex;
-      width: max-content;
-      animation: marquee 28s linear infinite;
-    }
+    .animate-marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
     .animate-marquee:hover { animation-play-state: paused; }
+    .perspective-1000 { perspective: 1200px; }
+    .hero-3d-card {
+      transform-style: preserve-3d;
+      animation: float3d 7s ease-in-out infinite;
+      box-shadow: 0 30px 60px -15px rgba(11, 19, 43, 0.22), 0 18px 36px -18px rgba(37, 99, 235, 0.18);
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 24px 40px -12px rgba(11, 19, 43, 0.14), 0 8px 18px -6px rgba(37, 99, 235, 0.12);
+      border-color: #2563EB;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
   </style>
 </head>
-<body class="bg-white text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
+<body class="bg-[#F6F8FC] text-slate-800 antialiased selection:bg-blue-100 selection:text-navy">
 
-  <!-- TOP YELLOW STRIP -->
-  <div class="bg-amber-400 text-slate-900 text-xs sm:text-sm font-semibold py-2 px-4 text-center tracking-wide">
+  <!-- TOP AMBER STRIP -->
+  <div class="bg-gradient-to-r from-navy via-[#13214A] to-navy text-amber-400 text-xs sm:text-sm font-semibold py-2 px-4 text-center tracking-wide border-b border-amber-400/20">
     From Drawing to Delivery &bull; Reliable Sourcing, Dependable Supply
   </div>
 
-  <!-- STICKY NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <!-- GLASS STICKY HEADER -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-3">
-      <!-- Logo -->
       <a href="#home" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center p-1.5 shadow-sm">
-          <img src="logo.png" alt="SJ Componentra Logo" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=\'text-amber-400 font-extrabold text-sm\'>SJ</span>'">
+        <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center p-1.5 shadow-md ring-1 ring-blue-500/30">
+          <img src="logo.png" alt="SJ Componentra" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=\'text-amber-400 font-extrabold text-sm\'>SJ</span>'">
         </div>
         <div class="leading-tight">
-          <div class="font-extrabold text-slate-900 text-base tracking-tight">SJ Componentra</div>
-          <div class="text-[10px] font-bold text-amber-600 tracking-[0.18em] uppercase">Private Limited</div>
+          <div class="font-extrabold text-navy text-base tracking-tight">SJ Componentra</div>
+          <div class="text-[10px] font-bold text-electric tracking-[0.18em] uppercase">Private Limited</div>
         </div>
       </a>
 
-      <!-- Desktop Menu -->
       <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
-        <a href="#home" class="hover:text-amber-600 transition">Home</a>
-        <a href="#about" class="hover:text-amber-600 transition">About</a>
+        <a href="#home" class="hover:text-electric transition">Home</a>
+        <a href="#about" class="hover:text-electric transition">About</a>
         <div class="relative group">
-          <a href="#products" class="flex items-center gap-1 hover:text-amber-600 transition py-2">
+          <a href="#products" class="flex items-center gap-1 hover:text-electric transition py-2">
             Products <i data-lucide="chevron-down" class="w-4 h-4"></i>
           </a>
-          <div id="nav-products-dropdown" class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full w-72 bg-white border border-slate-200 rounded-xl shadow-xl p-2 z-50"></div>
+          <div id="nav-products-dropdown" class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full w-72 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2 z-50"></div>
         </div>
-        <a href="#brands" class="hover:text-amber-600 transition">Brands</a>
-        <a href="#services" class="hover:text-amber-600 transition">Services</a>
-        <a href="#process" class="hover:text-amber-600 transition">How We Work</a>
-        <a href="#blog" class="hover:text-amber-600 transition">Blog</a>
-        <a href="#career" class="hover:text-amber-600 transition">Career</a>
-        <a href="#contact" class="hover:text-amber-600 transition">Contact</a>
+        <a href="#brands" class="hover:text-electric transition">Brands</a>
+        <a href="#services" class="hover:text-electric transition">Services</a>
+        <a href="#process" class="hover:text-electric transition">How We Work</a>
+        <a href="#blog" class="hover:text-electric transition">Blog</a>
+        <a href="#career" class="hover:text-electric transition">Career</a>
+        <a href="#contact" class="hover:text-electric transition">Contact</a>
       </nav>
 
-      <!-- CTA + Mobile Button -->
       <div class="flex items-center gap-3">
-        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-slate-900 hover:bg-amber-400 hover:text-slate-900 text-white text-sm font-bold px-5 py-2.5 rounded-lg transition shadow-sm">
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-navy to-royal hover:from-royal hover:to-electric text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shadow-md">
           Get a Quote
         </a>
-        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700" aria-label="Toggle Menu">
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700" aria-label="Menu">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 text-sm font-semibold">
-      <a href="#home" class="block py-2 hover:text-amber-600">Home</a>
-      <a href="#about" class="block py-2 hover:text-amber-600">About</a>
-      <a href="#products" class="block py-2 hover:text-amber-600">Products</a>
-      <a href="#brands" class="block py-2 hover:text-amber-600">Brands</a>
-      <a href="#services" class="block py-2 hover:text-amber-600">Services</a>
-      <a href="#process" class="block py-2 hover:text-amber-600">How We Work</a>
-      <a href="#blog" class="block py-2 hover:text-amber-600">Blog</a>
-      <a href="#career" class="block py-2 hover:text-amber-600">Career</a>
-      <a href="#contact" class="block py-2 hover:text-amber-600">Contact</a>
-      <a href="#contact" class="block text-center bg-amber-400 text-slate-900 font-bold py-2.5 rounded-lg mt-2">Get a Quote</a>
+      <a href="#home" class="block py-2 hover:text-electric">Home</a>
+      <a href="#about" class="block py-2 hover:text-electric">About</a>
+      <a href="#products" class="block py-2 hover:text-electric">Products</a>
+      <a href="#brands" class="block py-2 hover:text-electric">Brands</a>
+      <a href="#services" class="block py-2 hover:text-electric">Services</a>
+      <a href="#process" class="block py-2 hover:text-electric">How We Work</a>
+      <a href="#blog" class="block py-2 hover:text-electric">Blog</a>
+      <a href="#career" class="block py-2 hover:text-electric">Career</a>
+      <a href="#contact" class="block py-2 hover:text-electric">Contact</a>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section id="home" class="relative bg-gradient-to-br from-slate-50 via-white to-amber-50/40 border-b border-slate-200 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
+  <!-- 3D DYNAMIC HERO SECTION -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-white via-[#F0F5FF] to-[#FEF9EC] border-b border-slate-200/80">
+    <!-- Subtle 3D glowing orbs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-blue-200/35 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-amber-200/35 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-22 relative">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold px-3.5 py-1.5 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <div class="inline-flex items-center gap-2 bg-white border border-blue-200 text-navy text-xs font-bold px-4 py-1.5 rounded-full shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-electric animate-pulse"></span>
             Trading &bull; Sourcing &bull; Managed Manufacturing
           </div>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.1] tracking-tight">
-            Your Trusted B2B <span class="text-amber-600">Sourcing &amp; Supply</span> Partner
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-navy leading-[1.08] tracking-tight">
+            Your Trusted B2B <span class="bg-gradient-to-r from-electric to-amber-500 bg-clip-text text-transparent">Sourcing &amp; Supply</span> Partner
           </h1>
           <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
             Delivering standard and customized components across Automotive, EV &amp; Battery, Home Appliances, Electrical &amp; Electronics, and Industrial sectors—based on your drawings, samples, and specifications.
           </p>
           <div class="flex flex-wrap gap-4 pt-2">
-            <a href="#contact" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-amber-400 hover:text-slate-900 text-white font-bold px-7 py-3.5 rounded-xl transition shadow-md">
-              Submit an RFQ <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            <a href="#products" class="inline-flex items-center gap-2 bg-navy hover:bg-electric text-white font-bold px-7 py-3.5 rounded-xl transition shadow-lg">
+              Explore Products <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
-            <a href="#products" class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold px-7 py-3.5 rounded-xl transition">
-              Explore Products
+            <a href="#contact" class="inline-flex items-center gap-2 bg-white hover:bg-amber-50 text-navy border border-slate-300 font-bold px-7 py-3.5 rounded-xl transition shadow-sm">
+              Submit an RFQ
             </a>
           </div>
         </div>
 
-        <!-- Hero Visual Card -->
-        <div class="lg:col-span-5 relative">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xl p-6 relative">
-            <div class="absolute -top-3 -right-3 bg-white border border-slate-200 shadow-md px-4 py-1.5 rounded-full text-xs font-extrabold text-slate-900">
+        <!-- 3D Floating Showcase Card -->
+        <div class="lg:col-span-5 perspective-1000">
+          <div class="hero-3d-card bg-white/95 rounded-3xl border border-blue-100 p-5 relative">
+            <div class="absolute -top-3.5 right-5 bg-gradient-to-r from-amber-400 to-amber-500 text-navy shadow-md px-4 py-1.5 rounded-full text-xs font-extrabold">
               Complete Range, One Source
             </div>
-            <div class="w-full h-64 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center">
-              <img src="img/cat-3.jpg" alt="EV and Industrial Components" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'text-slate-400 text-sm font-semibold text-center p-6\'>Copy your existing <b>img/</b> folder here</div>'">
+            <div class="w-full h-64 rounded-2xl bg-gradient-to-br from-slate-100 to-blue-50 overflow-hidden ring-1 ring-slate-200/70">
+              <img src="img/cat-3.jpg" alt="EV & Industrial Components" class="w-full h-full object-cover" onerror="this.style.display='none'">
             </div>
             <div class="grid grid-cols-2 gap-3 mt-4">
-              <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                <div class="text-xs font-bold text-slate-500 uppercase">Core Model</div>
-                <div class="text-sm font-extrabold text-slate-900 mt-0.5">Drawing to Delivery</div>
+              <div class="bg-[#F6F8FC] p-3.5 rounded-xl border border-slate-200/70">
+                <div class="text-[11px] font-bold text-electric uppercase tracking-wider">Core Model</div>
+                <div class="text-sm font-extrabold text-navy mt-0.5">Drawing to Delivery</div>
               </div>
-              <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-100">
-                <div class="text-xs font-bold text-amber-700 uppercase">Supply Scale</div>
-                <div class="text-sm font-extrabold text-slate-900 mt-0.5">Prototype to Bulk</div>
+              <div class="bg-amber-50 p-3.5 rounded-xl border border-amber-200/70">
+                <div class="text-[11px] font-bold text-amber-700 uppercase tracking-wider">Supply Scale</div>
+                <div class="text-sm font-extrabold text-navy mt-0.5">Prototype to Bulk</div>
               </div>
             </div>
           </div>
@@ -155,30 +167,18 @@
       </div>
 
       <!-- STATS BAR -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14 pt-8 border-t border-slate-200">
-        <div>
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">Women-Led</div>
-          <div class="text-sm text-slate-600 font-medium mt-0.5">Dedicated Team</div>
-        </div>
-        <div>
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">6 Sectors</div>
-          <div class="text-sm text-slate-600 font-medium mt-0.5">OEMs &amp; Industries Served</div>
-        </div>
-        <div>
-          <div class="text-2xl sm:text-3xl font-extrabold text-amber-600">2W / 3W / 4W</div>
-          <div class="text-sm text-slate-600 font-medium mt-0.5">EV, ICE &amp; Home Appliance Components</div>
-        </div>
-        <div>
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">Noida</div>
-          <div class="text-sm text-slate-600 font-medium mt-0.5">Sector 49 Office &amp; Operations</div>
-        </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-14 pt-8 border-t border-slate-200/80">
+        <div><div class="text-2xl sm:text-3xl font-extrabold text-navy">Women-Led</div><div class="text-sm text-slate-600 font-medium mt-0.5">Dedicated Team</div></div>
+        <div><div class="text-2xl sm:text-3xl font-extrabold text-navy">6 Sectors</div><div class="text-sm text-slate-600 font-medium mt-0.5">OEMs &amp; Industries Served</div></div>
+        <div><div class="text-2xl sm:text-3xl font-extrabold text-electric">2W / 3W / 4W</div><div class="text-sm text-slate-600 font-medium mt-0.5">EV, ICE &amp; Home Appliance Components</div></div>
+        <div><div class="text-2xl sm:text-3xl font-extrabold text-navy">Noida</div><div class="text-sm text-slate-600 font-medium mt-0.5">Sector 49 Office &amp; Operations</div></div>
       </div>
     </div>
   </section>
 
-  <!-- YELLOW MARQUEE TICKER -->
-  <div class="bg-amber-400 text-slate-900 py-3 overflow-hidden border-y border-amber-500/30">
-    <div class="animate-marquee font-bold text-sm tracking-wide flex items-center gap-12">
+  <!-- TICKER -->
+  <div class="bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 text-navy py-3 overflow-hidden shadow-inner">
+    <div class="animate-marquee font-extrabold text-sm tracking-wide flex items-center gap-12">
       <span>&#9889; Quick Quotations</span>
       <span>&#9889; Drawing &amp; Sample-Based Sourcing</span>
       <span>&#9889; Prototype to Bulk Supply</span>
@@ -192,44 +192,75 @@
     </div>
   </div>
 
+  <!-- INTERACTIVE 3D PRODUCT GALLERY (11 CATEGORIES -> ALL PRODUCTS INSIDE + SUPABASE LIVE IMAGES) -->
+  <section id="products" class="py-20 bg-[#F6F8FC] border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">Product Portfolio</div>
+          <h2 id="products-heading" class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">A Complete Range. One Reliable Source.</h2>
+          <p id="products-subtext" class="text-sm text-slate-600 mt-1">Click any category card to view every product inside it.</p>
+        </div>
+        <div class="relative w-full lg:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+          <input id="product-search" type="text" placeholder="Search products or categories..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-electric">
+        </div>
+      </div>
+
+      <!-- Breadcrumb -->
+      <div id="category-breadcrumb" class="hidden mb-6 flex items-center justify-between bg-white border border-blue-200 rounded-xl px-4 py-3 shadow-sm">
+        <button id="back-to-categories" class="inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-electric transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to All Categories
+        </button>
+        <span id="active-category-badge" class="text-xs font-bold uppercase tracking-wider text-electric bg-blue-50 border border-blue-200 px-3 py-1 rounded-full"></span>
+      </div>
+
+      <!-- Domain Filters -->
+      <div id="domain-filters" class="flex flex-wrap gap-2 mb-8">
+        <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-navy text-white shadow-sm transition">All Categories</button>
+        <button data-filter="mechanical" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-electric transition">Mechanical &amp; Hardware</button>
+        <button data-filter="ev" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-electric transition">EV &amp; Battery</button>
+        <button data-filter="electrical" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:border-electric transition">Wires, Connectors &amp; Electrical</button>
+      </div>
+
+      <!-- 3D Tilt Cards Grid -->
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 perspective-1000"></div>
+
+      <div class="mt-8 bg-white border border-blue-200/70 rounded-2xl p-4 text-center text-sm font-semibold text-navy shadow-sm">
+        Also available: Branded hand tools, workshop equipment and safety gear (Taparia, Stanley and more).
+      </div>
+    </div>
+  </section>
+
   <!-- WHY SJ COMPONENTRA -->
   <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <div class="text-xs font-extrabold text-amber-600 tracking-[0.2em] uppercase">Why SJ Componentra</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Sourcing Made Simple. Supply You Can Trust.</h2>
+        <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">Why SJ Componentra</div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-navy mt-2">Sourcing Made Simple. Supply You Can Trust.</h2>
         <p class="text-slate-600 mt-3 text-base sm:text-lg">
           Share your drawing, sample or requirement. We handle sourcing, quotation and supply, so your team can focus on production.
         </p>
       </div>
-
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-amber-400 rounded-2xl p-6 hover:shadow-md transition">
-          <div class="w-10 h-10 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center mb-4">
-            <i data-lucide="zap" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-slate-900 text-lg">Quick Quotations</h3>
+        <div class="tilt-card bg-[#F6F8FC] border border-slate-200 border-t-4 border-t-electric rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-navy text-amber-400 flex items-center justify-center mb-4 shadow-md"><i data-lucide="zap" class="w-5 h-5"></i></div>
+          <h3 class="font-bold text-navy text-lg">Quick Quotations</h3>
           <p class="text-sm text-slate-600 mt-2 leading-relaxed">Share your requirement and receive a clear, accurate quotation promptly.</p>
         </div>
-        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-amber-400 rounded-2xl p-6 hover:shadow-md transition">
-          <div class="w-10 h-10 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center mb-4">
-            <i data-lucide="drafting-compass" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-slate-900 text-lg">Drawing to Delivery</h3>
+        <div class="tilt-card bg-[#F6F8FC] border border-slate-200 border-t-4 border-t-amber-400 rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-navy text-amber-400 flex items-center justify-center mb-4 shadow-md"><i data-lucide="drafting-compass" class="w-5 h-5"></i></div>
+          <h3 class="font-bold text-navy text-lg">Drawing to Delivery</h3>
           <p class="text-sm text-slate-600 mt-2 leading-relaxed">Standard or customized components, sourced to your drawing, sample or specification.</p>
         </div>
-        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-amber-400 rounded-2xl p-6 hover:shadow-md transition">
-          <div class="w-10 h-10 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center mb-4">
-            <i data-lucide="layers" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-slate-900 text-lg">One Source, Every Component</h3>
+        <div class="tilt-card bg-[#F6F8FC] border border-slate-200 border-t-4 border-t-electric rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-navy text-amber-400 flex items-center justify-center mb-4 shadow-md"><i data-lucide="layers" class="w-5 h-5"></i></div>
+          <h3 class="font-bold text-navy text-lg">One Source, Every Component</h3>
           <p class="text-sm text-slate-600 mt-2 leading-relaxed">From fasteners and wires to connectors, fuses and busbars, everything from a single trusted partner.</p>
         </div>
-        <div class="bg-slate-50 border border-slate-200 border-t-4 border-t-amber-400 rounded-2xl p-6 hover:shadow-md transition">
-          <div class="w-10 h-10 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center mb-4">
-            <i data-lucide="shield-check" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-slate-900 text-lg">Trusted and Transparent</h3>
+        <div class="tilt-card bg-[#F6F8FC] border border-slate-200 border-t-4 border-t-amber-400 rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-navy text-amber-400 flex items-center justify-center mb-4 shadow-md"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          <h3 class="font-bold text-navy text-lg">Trusted and Transparent</h3>
           <p class="text-sm text-slate-600 mt-2 leading-relaxed">A GST registered company with a clear process from enquiry to payment.</p>
         </div>
       </div>
@@ -237,221 +268,121 @@
   </section>
 
   <!-- ABOUT US + MISSION & VISION + LEADERSHIP -->
-  <section id="about" class="py-20 bg-slate-50 border-y border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+  <section id="about" class="py-20 bg-[#F6F8FC] border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       <div class="grid lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-7 space-y-4">
-          <div class="text-xs font-extrabold text-amber-600 tracking-[0.2em] uppercase">About Us</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Your Trusted B2B Sourcing &amp; Supply Partner</h2>
+          <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">About Us</div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy">Your Trusted B2B Sourcing &amp; Supply Partner</h2>
           <p class="text-slate-600 leading-relaxed">
             SJ Componentra Private Limited is a B2B sourcing and supply solutions company serving OEMs and industries across the automotive, EV &amp; battery, home appliance, electrical &amp; electronics and industrial sectors.
           </p>
           <p class="text-slate-600 leading-relaxed">
-            Through <strong class="text-slate-900">Trading, Sourcing and Managed Manufacturing</strong>, we deliver standard and customized components based on your drawings, samples, specifications and application requirements. Led by a dedicated women-led team from our Noida office, we are built for one thing: your long-term success.
+            Through <strong class="text-navy">Trading, Sourcing and Managed Manufacturing</strong>, we deliver standard and customized components based on your drawings, samples, specifications and application requirements. Led by a dedicated women-led team from our Noida office, we are built for one thing: your long-term success.
           </p>
-          <p class="text-amber-700 font-semibold italic pt-1">Growing together, creating opportunity.</p>
+          <p class="text-amber-700 font-semibold italic">Growing together, creating opportunity.</p>
         </div>
-
         <div class="lg:col-span-5 grid gap-4">
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-            <h3 class="font-extrabold text-slate-900 flex items-center gap-2">
-              <i data-lucide="target" class="w-5 h-5 text-amber-600"></i> Mission Statement
-            </h3>
+          <div class="tilt-card bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <h3 class="font-extrabold text-navy flex items-center gap-2"><i data-lucide="target" class="w-5 h-5 text-electric"></i> Mission Statement</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">To connect customer requirements with reliable sourcing and supply solutions through responsive service, quality-focused supply and long-term partnerships.</p>
           </div>
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-            <h3 class="font-extrabold text-slate-900 flex items-center gap-2">
-              <i data-lucide="eye" class="w-5 h-5 text-amber-600"></i> Vision Statement
-            </h3>
+          <div class="tilt-card bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <h3 class="font-extrabold text-navy flex items-center gap-2"><i data-lucide="eye" class="w-5 h-5 text-amber-500"></i> Vision Statement</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">To be a trusted and preferred B2B partner for component sourcing, supply and managed manufacturing across the automotive, EV, battery, electrical and industrial sectors.</p>
           </div>
         </div>
       </div>
 
-      <!-- Leadership & Strength -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-          <div>
-            <div class="text-xs font-extrabold text-amber-600 tracking-[0.2em] uppercase">Our Strength</div>
-            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Women-Led Leadership</h3>
-          </div>
-          <span class="text-sm text-slate-500">Wide Range &bull; Prototype to Production &bull; Transparent 13-Step Process</span>
-        </div>
+      <div class="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+        <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">Our Strength</div>
+        <h3 class="text-2xl font-extrabold text-navy mt-1 mb-6">Women-Led Leadership</h3>
         <div class="grid sm:grid-cols-3 gap-6">
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
-            <div class="font-bold text-slate-900 text-lg">Soniya Chaudhary</div>
-            <div class="text-sm text-amber-700 font-semibold mt-0.5">Sourcing Department</div>
+          <div class="bg-gradient-to-br from-[#F6F8FC] to-blue-50/50 border border-slate-200 rounded-2xl p-5">
+            <div class="font-bold text-navy text-lg">Soniya Chaudhary</div>
+            <div class="text-sm text-electric font-semibold mt-0.5">Sourcing Department</div>
           </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
-            <div class="font-bold text-slate-900 text-lg">Ruchi Chauhan</div>
+          <div class="bg-gradient-to-br from-[#F6F8FC] to-amber-50/50 border border-slate-200 rounded-2xl p-5">
+            <div class="font-bold text-navy text-lg">Ruchi Chauhan</div>
             <div class="text-sm text-amber-700 font-semibold mt-0.5">Sales &amp; Marketing Department</div>
           </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
-            <div class="font-bold text-slate-900 text-lg">Arjoo Chaudhary</div>
-            <div class="text-sm text-amber-700 font-semibold mt-0.5">HR &amp; Admin Department</div>
+          <div class="bg-gradient-to-br from-[#F6F8FC] to-blue-50/50 border border-slate-200 rounded-2xl p-5">
+            <div class="font-bold text-navy text-lg">Arjoo Chaudhary</div>
+            <div class="text-sm text-electric font-semibold mt-0.5">HR &amp; Admin Department</div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PREMIUM PRODUCT GALLERY (11 CATEGORIES, SUPABASE + FALLBACK) -->
-  <section id="products" class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div>
-          <div class="text-xs font-extrabold text-amber-600 tracking-[0.2em] uppercase">Product Portfolio</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">A Complete Range. One Reliable Source.</h2>
-        </div>
-        <div class="relative w-full lg:w-80">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
-          <input id="product-search" type="text" placeholder="Search fasteners, busbars, fuses..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
-        </div>
-      </div>
-
-      <!-- Domain Filter Tabs -->
-      <div class="flex flex-wrap gap-2 mb-8">
-        <button data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-900 text-white transition">All Categories</button>
-        <button data-filter="mechanical" class="filter-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-amber-100 transition">Mechanical &amp; Hardware</button>
-        <button data-filter="ev" class="filter-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-amber-100 transition">EV &amp; Battery</button>
-        <button data-filter="electrical" class="filter-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-100 text-slate-700 hover:bg-amber-100 transition">Wires, Connectors &amp; Electrical</button>
-      </div>
-
-      <!-- Category Cards Grid -->
-      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-      <div class="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-4 text-center text-sm font-semibold text-amber-900">
-        Also available: Branded hand tools, workshop equipment and safety gear (Taparia, Stanley and more).
       </div>
     </div>
   </section>
 
   <!-- LINE CARD & SERVICES -->
-  <section id="services" class="py-20 bg-slate-50 border-y border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-      <div class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+  <section id="services" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="bg-gradient-to-r from-navy via-[#13214A] to-royal text-white rounded-3xl p-8 sm:p-12 shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div class="space-y-4 max-w-2xl">
-          <div class="text-xs font-bold text-amber-400 tracking-[0.2em] uppercase">Line Card &bull; Our Offering at a Glance</div>
+          <div class="text-xs font-bold text-amber-400 tracking-[0.2em] uppercase">Line Card</div>
           <h2 class="text-3xl font-extrabold">One partner for mechanical, EV &amp; battery and electrical components, backed by leading global and Indian brands.</h2>
-          <div class="flex flex-wrap gap-3 text-xs font-bold">
-            <span class="bg-white/10 px-3.5 py-1.5 rounded-full">Trading</span>
-            <span class="bg-white/10 px-3.5 py-1.5 rounded-full">Sourcing</span>
-            <span class="bg-white/10 px-3.5 py-1.5 rounded-full">Managed Manufacturing</span>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <span class="bg-white/15 px-3.5 py-1.5 rounded-full">Trading</span>
+            <span class="bg-white/15 px-3.5 py-1.5 rounded-full">Sourcing</span>
+            <span class="bg-white/15 px-3.5 py-1.5 rounded-full">Managed Manufacturing</span>
           </div>
         </div>
-        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-          <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-6 py-3.5 rounded-xl transition">
-            <i data-lucide="file-down" class="w-4 h-4"></i> Request Line Card (PDF)
-          </a>
-        </div>
+        <a href="#contact" class="shrink-0 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-navy font-extrabold px-6 py-3.5 rounded-xl transition shadow-lg">
+          <i data-lucide="file-down" class="w-4 h-4"></i> Request Line Card (PDF)
+        </a>
       </div>
-
-      <div>
-        <div class="text-xs font-extrabold text-amber-600 tracking-[0.2em] uppercase">Services</div>
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 mb-6">Sourcing &amp; Supply Solutions Built Around You</h3>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
-          <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-slate-800">01. Customer-specific raw material and component sourcing</div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-slate-800">02. Supply based on drawings, specifications and samples</div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-slate-800">03. Order-based procurement and supply</div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-slate-800">04. Just-in-time (JIT) sourcing support, where feasible</div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-slate-800">05. Handling of customer-supplied materials, where applicable</div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-slate-800">06. Specialized, application-specific component sourcing</div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-slate-800">07. Customized wire harness, cable and component sourcing</div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-slate-800">08. Prototype, development and production supply support</div>
-          <div class="bg-white p-5 rounded-xl border border-slate-200 font-semibold text-slate-800">09. Flexible sourcing solutions built around customer requirements</div>
-        </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+        <div class="bg-[#F6F8FC] p-5 rounded-xl border border-slate-200 font-semibold text-navy">01. Customer-specific raw material and component sourcing</div>
+        <div class="bg-[#F6F8FC] p-5 rounded-xl border border-slate-200 font-semibold text-navy">02. Supply based on drawings, specifications and samples</div>
+        <div class="bg-[#F6F8FC] p-5 rounded-xl border border-slate-200 font-semibold text-navy">03. Order-based procurement and supply</div>
+        <div class="bg-[#F6F8FC] p-5 rounded-xl border border-slate-200 font-semibold text-navy">04. Just-in-time (JIT) sourcing support, where feasible</div>
+        <div class="bg-[#F6F8FC] p-5 rounded-xl border border-slate-200 font-semibold text-navy">05. Handling of customer-supplied materials, where applicable</div>
+        <div class="bg-[#F6F8FC] p-5 rounded-xl border border-slate-200 font-semibold text-navy">06. Specialized, application-specific component sourcing</div>
+        <div class="bg-[#F6F8FC] p-5 rounded-xl border border-slate-200 font-semibold text-navy">07. Customized wire harness, cable and component sourcing</div>
+        <div class="bg-[#F6F8FC] p-5 rounded-xl border border-slate-200 font-semibold text-navy">08. Prototype, development and production supply support</div>
+        <div class="bg-[#F6F8FC] p-5 rounded-xl border border-slate-200 font-semibold text-navy">09. Flexible sourcing solutions built around customer requirements</div>
       </div>
     </div>
   </section>
 
-  <!-- BRANDS & QUALITY POLICY -->
-  <section id="brands" class="py-20 bg-white">
+  <!-- BRANDS & 13-STEP PROCESS -->
+  <section id="brands" class="py-20 bg-[#F6F8FC] border-y border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       <div class="text-center max-w-2xl mx-auto">
-        <div class="text-xs font-extrabold text-amber-600 tracking-[0.2em] uppercase">Distribution Brands</div>
-        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Genuine Brands. Dependable Supply.</h2>
+        <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">Distribution Brands</div>
+        <h2 class="text-3xl font-extrabold text-navy mt-2">Genuine Brands. Dependable Supply.</h2>
       </div>
       <div class="flex flex-wrap justify-center gap-3">
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Aptiv / Delphi</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Molex</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">MTA</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Littelfuse</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">HELLA</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">TE Connectivity</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Eaton Bussmann</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Panasonic</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Yazaki</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">UNO Minda</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Sumitomo</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Amphenol</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Terminal Technology</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Simco</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">ATM Automann</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Taparia</span>
-        <span class="px-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-sm font-bold text-slate-800">Stanley</span>
-        <span class="px-4 py-2 bg-amber-50 border border-amber-200 rounded-full text-sm font-bold text-amber-800">Localized Alternatives</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Aptiv / Delphi</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Molex</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">MTA</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Littelfuse</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">HELLA</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">TE Connectivity</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Eaton Bussmann</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Panasonic</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Yazaki</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">UNO Minda</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Sumitomo</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Amphenol</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Terminal Technology</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Simco</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">ATM Automann</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Taparia</span>
+        <span class="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm font-bold text-navy shadow-sm">Stanley</span>
       </div>
-      <p class="text-center text-xs text-slate-400">All brand names are trademarks of their respective owners. Subject to availability and brand specifications.</p>
 
-      <!-- Quality Policy -->
-      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8">
-        <div class="text-xs font-extrabold text-amber-600 tracking-[0.2em] uppercase">Quality Policy</div>
-        <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Quality is not a checkpoint. It is a commitment.</h3>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6 text-sm text-slate-700">
-          <div class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-amber-600 shrink-0"></i><span>Sourcing from reliable partners to agreed quality standards</span></div>
-          <div class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-amber-600 shrink-0"></i><span>Specification compliance, material suitability &amp; consistency</span></div>
-          <div class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-amber-600 shrink-0"></i><span>Certificates, test reports &amp; compliance docs where applicable</span></div>
-          <div class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-amber-600 shrink-0"></i><span>On-time delivery with clear, responsive communication</span></div>
-          <div class="flex gap-2.5"><i data-lucide="check-circle-2" class="w-5 h-5 text-amber-600 shrink-0"></i><span>Strict confidentiality of suppliers &amp; commercial arrangements</span></div>
+      <div id="process" class="pt-6">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">How We Work</div>
+          <h2 class="text-3xl font-extrabold text-navy mt-1">A Clear 13-Step Process</h2>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW WE WORK (13-STEP PROCESS) -->
-  <section id="process" class="py-20 bg-slate-50 border-y border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <div class="text-xs font-extrabold text-amber-600 tracking-[0.2em] uppercase">How We Work</div>
-        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">A Clear 13-Step Process</h2>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white border border-slate-200 rounded-2xl p-6">
-          <div class="text-xs font-extrabold text-amber-600 uppercase">Phase 1 &bull; Steps 1–5</div>
-          <h3 class="font-bold text-lg text-slate-900 mt-1">Quotation</h3>
-          <ul class="text-sm text-slate-600 mt-3 space-y-1.5 list-disc list-inside">
-            <li>Customer sends RFQ</li>
-            <li>SJ sends RFQ to supplier</li>
-            <li>Supplier shares quote</li>
-            <li>SJ sends quote to customer</li>
-            <li>Price finalization</li>
-          </ul>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-6">
-          <div class="text-xs font-extrabold text-amber-600 uppercase">Phase 2 &bull; Steps 6–7</div>
-          <h3 class="font-bold text-lg text-slate-900 mt-1">Ordering</h3>
-          <ul class="text-sm text-slate-600 mt-3 space-y-1.5 list-disc list-inside">
-            <li>Customer issues PO to SJ</li>
-            <li>SJ issues PO to supplier</li>
-          </ul>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-6">
-          <div class="text-xs font-extrabold text-amber-600 uppercase">Phase 3 &bull; Steps 8–10</div>
-          <h3 class="font-bold text-lg text-slate-900 mt-1">Supply</h3>
-          <ul class="text-sm text-slate-600 mt-3 space-y-1.5 list-disc list-inside">
-            <li>Supplier dispatches to SJ</li>
-            <li>Material received at SJ</li>
-            <li>Dispatched to customer</li>
-          </ul>
-        </div>
-        <div class="bg-white border border-slate-200 rounded-2xl p-6">
-          <div class="text-xs font-extrabold text-amber-600 uppercase">Phase 4 &bull; Steps 11–13</div>
-          <h3 class="font-bold text-lg text-slate-900 mt-1">Payment</h3>
-          <ul class="text-sm text-slate-600 mt-3 space-y-1.5 list-disc list-inside">
-            <li>Invoice raised to customer</li>
-            <li>Customer pays SJ</li>
-            <li>SJ pays supplier</li>
-          </ul>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="tilt-card bg-white border border-slate-200 rounded-2xl p-6"><div class="text-xs font-extrabold text-electric uppercase">Phase 1 &bull; Steps 1–5</div><h3 class="font-bold text-lg text-navy mt-1">Quotation</h3><ul class="text-sm text-slate-600 mt-3 space-y-1 list-disc list-inside"><li>Customer sends RFQ</li><li>SJ sends RFQ to supplier</li><li>Supplier shares quote</li><li>SJ sends quote to customer</li><li>Price finalization</li></ul></div>
+          <div class="tilt-card bg-white border border-slate-200 rounded-2xl p-6"><div class="text-xs font-extrabold text-electric uppercase">Phase 2 &bull; Steps 6–7</div><h3 class="font-bold text-lg text-navy mt-1">Ordering</h3><ul class="text-sm text-slate-600 mt-3 space-y-1 list-disc list-inside"><li>Customer issues PO to SJ</li><li>SJ issues PO to supplier</li></ul></div>
+          <div class="tilt-card bg-white border border-slate-200 rounded-2xl p-6"><div class="text-xs font-extrabold text-electric uppercase">Phase 3 &bull; Steps 8–10</div><h3 class="font-bold text-lg text-navy mt-1">Supply</h3><ul class="text-sm text-slate-600 mt-3 space-y-1 list-disc list-inside"><li>Supplier dispatches to SJ</li><li>Material received at SJ</li><li>Dispatched to customer</li></ul></div>
+          <div class="tilt-card bg-white border border-slate-200 rounded-2xl p-6"><div class="text-xs font-extrabold text-electric uppercase">Phase 4 &bull; Steps 11–13</div><h3 class="font-bold text-lg text-navy mt-1">Payment</h3><ul class="text-sm text-slate-600 mt-3 space-y-1 list-disc list-inside"><li>Invoice raised to customer</li><li>Customer pays SJ</li><li>SJ pays supplier</li></ul></div>
         </div>
       </div>
     </div>
@@ -459,125 +390,77 @@
 
   <!-- BLOG & CAREER -->
   <section id="blog" class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
       <div>
-        <div class="text-xs font-extrabold text-amber-600 tracking-[0.2em] uppercase">Blog</div>
-        <h2 class="text-3xl font-extrabold text-slate-900 mt-1 mb-6">Insights &amp; Industry Updates</h2>
+        <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">Blog</div>
+        <h2 class="text-3xl font-extrabold text-navy mt-1 mb-6">Insights &amp; Industry Updates</h2>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded">EV Battery</span>
-            <h3 class="font-bold text-slate-900 mt-3">Aluminium vs Copper Busbars: Choosing the Right Option for EV Battery Packs</h3>
-          </article>
-          <article class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded">Wire Harness</span>
-            <h3 class="font-bold text-slate-900 mt-3">LV vs HV Wiring Harness in Electric Vehicles</h3>
-          </article>
-          <article class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded">Protection</span>
-            <h3 class="font-bold text-slate-900 mt-3">A Buyer's Guide to Automotive Fuses: Micro, Mini, ATO/ATC &amp; Maxi</h3>
-          </article>
-          <article class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded">Wires &amp; Cables</span>
-            <h3 class="font-bold text-slate-900 mt-3">Cable Insulation Explained: PTFE, ETFE, Silicone &amp; XLPE</h3>
-          </article>
-          <article class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
-            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-1 rounded">Sourcing Tips</span>
-            <h3 class="font-bold text-slate-900 mt-3">How to Share Your Drawing, Sample or Specification for a Faster Quotation</h3>
-          </article>
+          <article class="tilt-card bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6"><span class="text-xs font-bold text-electric bg-blue-100 px-2.5 py-1 rounded">EV Battery</span><h3 class="font-bold text-navy mt-3">Aluminium vs Copper Busbars: Choosing the Right Option for EV Battery Packs</h3></article>
+          <article class="tilt-card bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6"><span class="text-xs font-bold text-electric bg-blue-100 px-2.5 py-1 rounded">Wire Harness</span><h3 class="font-bold text-navy mt-3">LV vs HV Wiring Harness in Electric Vehicles</h3></article>
+          <article class="tilt-card bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6"><span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded">Protection</span><h3 class="font-bold text-navy mt-3">A Buyer's Guide to Automotive Fuses: Micro, Mini, ATO/ATC &amp; Maxi</h3></article>
+          <article class="tilt-card bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6"><span class="text-xs font-bold text-electric bg-blue-100 px-2.5 py-1 rounded">Wires &amp; Cables</span><h3 class="font-bold text-navy mt-3">Cable Insulation Explained: PTFE, ETFE, Silicone &amp; XLPE</h3></article>
+          <article class="tilt-card bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6"><span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded">Sourcing Tips</span><h3 class="font-bold text-navy mt-3">How to Share Your Drawing, Sample or Specification for a Faster Quotation</h3></article>
         </div>
       </div>
 
-      <div id="career" class="bg-amber-50 border border-amber-200 rounded-2xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div id="career" class="bg-gradient-to-r from-blue-50 to-amber-50 border border-blue-200/70 rounded-3xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <div class="text-xs font-extrabold text-amber-700 tracking-[0.2em] uppercase">Career</div>
-          <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Grow with SJ Componentra</h3>
-          <p class="text-sm text-slate-700 mt-2 max-w-2xl">
-            Join a women-led team that believes in teamwork, dedication and equal opportunity. We are always looking for passionate people in <strong>Sourcing, Sales &amp; Marketing, and HR &amp; Admin</strong>.
-          </p>
+          <div class="text-xs font-extrabold text-electric tracking-[0.2em] uppercase">Career</div>
+          <h3 class="text-2xl font-extrabold text-navy mt-1">Grow with SJ Componentra</h3>
+          <p class="text-sm text-slate-700 mt-2 max-w-2xl">Join a women-led team looking for passionate people in <strong>Sourcing, Sales &amp; Marketing, and HR &amp; Admin</strong>.</p>
         </div>
-        <a href="mailto:sales@sjcomponentra.com?subject=Job%20Application" class="shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl text-sm transition">
-          Send Resume &rarr;
-        </a>
+        <a href="mailto:sales@sjcomponentra.com?subject=Job%20Application" class="shrink-0 bg-navy hover:bg-electric text-white font-bold px-6 py-3 rounded-xl text-sm transition shadow-md">Send Resume &rarr;</a>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT & SUPABASE RFQ FORM -->
-  <section id="contact" class="py-20 bg-slate-900 text-white">
+  <!-- CONTACT & SUPABASE RFQ -->
+  <section id="contact" class="py-20 bg-navy text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
       <div class="lg:col-span-5 space-y-6">
         <div class="text-xs font-bold text-amber-400 tracking-[0.2em] uppercase">Quick Contact</div>
         <h2 class="text-3xl font-extrabold">Let's Talk About Your Requirement</h2>
         <div class="space-y-4 text-sm text-slate-300">
-          <div class="flex items-start gap-3">
-            <i data-lucide="phone" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
-            <a href="tel:+919220810227" class="hover:text-white font-semibold">+91 92208 10227</a>
-          </div>
-          <div class="flex items-start gap-3">
-            <i data-lucide="mail" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
-            <a href="mailto:sales@sjcomponentra.com" class="hover:text-white font-semibold">sales@sjcomponentra.com</a>
-          </div>
-          <div class="flex items-start gap-3">
-            <i data-lucide="globe" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
-            <span>www.sjcomponentra.com</span>
-          </div>
-          <div class="flex items-start gap-3">
-            <i data-lucide="map-pin" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
-            <span>SJ Componentra Private Limited, 14, Near Punjab National Bank, Barola, Sector 49, Noida, Gautam Buddha Nagar, Pillar no. 27, Uttar Pradesh – 201304</span>
-          </div>
+          <div class="flex items-start gap-3"><i data-lucide="phone" class="w-5 h-5 text-amber-400 shrink-0"></i><a href="tel:+919220810227" class="hover:text-white font-semibold">+91 92208 10227</a></div>
+          <div class="flex items-start gap-3"><i data-lucide="mail" class="w-5 h-5 text-amber-400 shrink-0"></i><a href="mailto:sales@sjcomponentra.com" class="hover:text-white font-semibold">sales@sjcomponentra.com</a></div>
+          <div class="flex items-start gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-amber-400 shrink-0"></i><span>14, Near Punjab National Bank, Barola, Sector 49, Noida, Pillar no. 27, Uttar Pradesh – 201304</span></div>
           <div class="pt-2 text-xs text-slate-400 font-bold">GSTIN: 09ABVCS6431L1ZH</div>
         </div>
       </div>
 
-      <!-- Supabase Connected RFQ Form -->
-      <div class="lg:col-span-7 bg-white text-slate-900 rounded-2xl p-6 sm:p-8 shadow-xl">
-        <h3 class="text-xl font-extrabold mb-4">Request a Quotation (RFQ)</h3>
+      <div class="lg:col-span-7 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <h3 class="text-xl font-extrabold text-navy mb-4">Request a Quotation (RFQ)</h3>
         <form id="rfq-form" class="grid sm:grid-cols-2 gap-4">
-          <input name="name" required placeholder="Your Name *" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-          <input name="company" placeholder="Company Name" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-          <input name="phone" required placeholder="Phone / WhatsApp *" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-          <input name="email" type="email" required placeholder="Work Email *" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-          <select name="product" id="rfq-product-select" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-amber-400 outline-none"></select>
-          <input name="quantity" placeholder="Approx. Quantity" class="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-amber-400 outline-none">
-          <textarea name="message" rows="3" placeholder="Share drawing/spec details or part requirements..." class="sm:col-span-2 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-amber-400 outline-none"></textarea>
+          <input name="name" required placeholder="Your Name *" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-electric outline-none">
+          <input name="company" placeholder="Company Name" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-electric outline-none">
+          <input name="phone" required placeholder="Phone / WhatsApp *" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-electric outline-none">
+          <input name="email" type="email" required placeholder="Work Email *" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-electric outline-none">
+          <select name="product" id="rfq-product-select" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-electric outline-none"></select>
+          <input name="quantity" placeholder="Approx. Quantity" class="px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-electric outline-none">
+          <textarea name="message" rows="3" placeholder="Share drawing/spec details or part name..." class="sm:col-span-2 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-electric outline-none"></textarea>
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-600 mb-1">Attach Drawing / Sample / Spec (Optional)</label>
             <input name="file" type="file" class="text-xs text-slate-600">
           </div>
-          <button type="submit" id="rfq-submit-btn" class="sm:col-span-2 bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold py-3 rounded-xl transition">
-            Submit RFQ
-          </button>
+          <button type="submit" id="rfq-submit-btn" class="sm:col-span-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-navy font-extrabold py-3.5 rounded-xl transition shadow-md">Submit RFQ</button>
         </form>
         <div id="rfq-status" class="hidden mt-4 p-3 rounded-lg text-sm font-semibold"></div>
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
       <span>&copy; 2026 SJ Componentra Private Limited. All rights reserved.</span>
-      <div class="flex gap-4">
-        <a href="#" class="hover:text-white">LinkedIn</a>
-        <a href="#" class="hover:text-white">Facebook</a>
-        <a href="#" class="hover:text-white">Instagram</a>
-        <a href="#" class="hover:text-white">YouTube</a>
-      </div>
+      <div class="flex gap-4"><a href="#" class="hover:text-white">LinkedIn</a><a href="#" class="hover:text-white">Facebook</a><a href="#" class="hover:text-white">Instagram</a><a href="#" class="hover:text-white">YouTube</a></div>
     </div>
   </section>
 
-  <!-- SINGLE FLOATING WHATSAPP ICON (BOTTOM RIGHT) -->
-  <a href="https://wa.me/919220810227" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition transform hover:scale-105">
+  <!-- SINGLE FLOATING WHATSAPP ICON -->
+  <a href="https://wa.me/919220810227" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition transform hover:scale-110">
     <i data-lucide="message-circle" class="w-7 h-7"></i>
   </a>
 
-  <!-- PRODUCT DETAIL MODAL -->
-  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
-      <button id="close-modal" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
-      <div id="modal-content"></div>
-    </div>
-  </div>
-
-  <!-- EXISTING SUPABASE CONFIG -->
   <script src="config.js"></script>
+  <script src="products-data.js"></script>
   <script src="app-new.js"></script>
 </body>
 </html>
