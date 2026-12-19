@@ -1,1 +1,114 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><title>Admin | SJ Componentra</title><meta name="description" content="SJ Componentra Private Limited: B2B sourcing and supply of automotive, EV, battery, electrical and appliance components from Noida."><link rel="icon" href="logo.png"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><meta name="robots" content="noindex"><style>body{background:#F3F4F6;padding:16px}.ad{max-width:1000px;margin:0 auto}.ad h1{font-size:26px;margin:10px 0}.tb{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tb button,.ad button.b{border:0;border-radius:10px;padding:12px 18px;font:700 14px Inter;cursor:pointer;background:#fff}.tb button.on,.ad button.y{background:#FFC000}.ad button.d{background:#C0392B;color:#fff}.row{background:#fff;border-radius:12px;padding:14px;margin:10px 0;display:grid;gap:10px}.row label{display:grid;gap:4px;font-weight:600;font-size:13px}.row input,.row select,.row textarea{padding:11px;border:1px solid #D5D7DD;border-radius:8px;font:500 15px Inter;width:100%}.row img{height:64px;border-radius:8px}.ad .sm{color:#555862;font-size:13px}.msg{position:fixed;top:12px;right:12px;background:#000;color:#FFC000;padding:12px 18px;border-radius:10px;z-index:99}</style></head><body data-page="admin"><div id="app"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="content.js"></script><script src="admin.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Admin Panel | SJ Componentra</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            navy: '#0B132B', royal: '#1D4ED8', electric: '#2563EB',
+            amber: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    .animate-marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+    .animate-marquee:hover { animation-play-state: paused; }
+    .glass-nav { background: rgba(255,255,255,0.92); backdrop-filter: blur(14px); }
+    .card-lift { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 35px -12px rgba(11,19,43,.14); border-color: #2563EB; }
+    .fade-in { animation: fadeIn .35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-[#F6F8FC] text-slate-800 min-h-screen">
+  <div class="bg-navy text-white px-6 py-4 flex items-center justify-between shadow">
+    <div class="flex items-center gap-3">
+      <div class="font-extrabold text-lg">SJ Componentra <span class="text-amber-400">Admin</span></div>
+    </div>
+    <div class="flex items-center gap-4 text-sm">
+      <a href="index.html" class="text-slate-300 hover:text-white">&larr; View Website</a>
+      <button id="logout-btn" class="hidden bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg font-semibold">Logout</button>
+    </div>
+  </div>
+
+  <!-- LOGIN BOX -->
+  <div id="login-view" class="max-w-md mx-auto mt-20 bg-white border border-slate-200 rounded-3xl p-8 shadow-lg">
+    <h1 class="text-2xl font-extrabold text-navy mb-2">Admin Login</h1>
+    <p class="text-xs text-slate-500 mb-6">Sign in with your Supabase admin email &amp; password.</p>
+    <form id="login-form" class="space-y-4">
+      <input name="email" type="email" required placeholder="Admin Email" class="w-full px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm">
+      <input name="password" type="password" required placeholder="Password" class="w-full px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm">
+      <button class="w-full bg-navy hover:bg-electric text-white font-bold py-3 rounded-xl transition">Sign In</button>
+    </form>
+    <div id="login-err" class="hidden mt-3 text-xs text-red-600 font-semibold"></div>
+  </div>
+
+  <!-- EASY DASHBOARD -->
+  <div id="dash-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid lg:grid-cols-12 gap-8">
+    <!-- ADD / EDIT PRODUCT FORM -->
+    <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm h-fit">
+      <h2 id="form-title" class="text-xl font-extrabold text-navy mb-4">Add New Product</h2>
+      <form id="product-form" class="space-y-3 text-sm">
+        <input type="hidden" name="id">
+        <div>
+          <label class="text-xs font-bold text-slate-600">Category *</label>
+          <select name="category_id" id="admin-cat-select" required class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></select>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-600">Product Name *</label>
+          <input name="name" required placeholder="e.g., Micro Switch, Copper Busbar" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-600">Short Specs</label>
+          <input name="specs" placeholder="e.g., 16A, IP54, custom sizes" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-600">Description</label>
+          <textarea name="description" rows="2" placeholder="Full product overview..." class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea>
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-600">Key Features (one per line)</label>
+          <textarea name="features" rows="2" placeholder="OEM customization supported&#10;Test reports available" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea>
+        </div>
+        <!-- 3 IMAGE SLOTS -->
+        <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-4 space-y-2.5">
+          <div class="text-xs font-extrabold text-electric uppercase">Product Images (1 to 3 Photos)</div>
+          <div><label class="text-[11px] font-bold">Image 1 (Main)</label><input name="img1" type="file" accept="image/*" class="block text-xs mt-0.5"><input name="image_url" placeholder="or paste URL" class="w-full mt-1 px-2 py-1 text-xs bg-white border rounded"></div>
+          <div><label class="text-[11px] font-bold">Image 2 (Optional)</label><input name="img2" type="file" accept="image/*" class="block text-xs mt-0.5"><input name="image_url_2" placeholder="or paste URL" class="w-full mt-1 px-2 py-1 text-xs bg-white border rounded"></div>
+          <div><label class="text-[11px] font-bold">Image 3 (Optional)</label><input name="img3" type="file" accept="image/*" class="block text-xs mt-0.5"><input name="image_url_3" placeholder="or paste URL" class="w-full mt-1 px-2 py-1 text-xs bg-white border rounded"></div>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" id="save-prod-btn" class="flex-1 bg-amber-400 hover:bg-amber-500 text-navy font-extrabold py-2.5 rounded-xl">Save Product</button>
+          <button type="button" onclick="resetAdminForm()" class="px-4 py-2.5 bg-slate-100 rounded-xl font-bold text-slate-600">Clear</button>
+        </div>
+      </form>
+      <div id="admin-status" class="hidden mt-3 text-xs font-semibold p-2.5 rounded-lg"></div>
+    </div>
+
+    <!-- PRODUCTS LIST (FILTER BY CATEGORY) -->
+    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h2 class="text-xl font-extrabold text-navy">Manage Products</h2>
+        <select id="admin-filter-cat" class="px-3 py-1.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-xs font-bold"></select>
+      </div>
+      <div id="admin-products-list" class="space-y-3 max-h-[650px] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="admin-v4.js"></script>
+</body>
+</html>

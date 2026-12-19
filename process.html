@@ -1,1 +1,129 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><title>How We Work | SJ Componentra</title><meta name="description" content="SJ Componentra Private Limited: B2B sourcing and supply of automotive, EV, battery, electrical and appliance components from Noida."><link rel="icon" href="logo.png"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body data-page="process"><div id="app"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="content.js"></script><script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <title>How We Work | SJ Componentra Private Limited</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            navy: '#0B132B', royal: '#1D4ED8', electric: '#2563EB',
+            amber: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    .animate-marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+    .animate-marquee:hover { animation-play-state: paused; }
+    .glass-nav { background: rgba(255,255,255,0.92); backdrop-filter: blur(14px); }
+    .card-lift { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 35px -12px rgba(11,19,43,.14); border-color: #2563EB; }
+    .fade-in { animation: fadeIn .35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-[#F6F8FC] text-slate-800 antialiased flex flex-col min-h-screen">
+  <div class="bg-gradient-to-r from-navy via-[#13214A] to-navy text-amber-400 text-xs sm:text-sm font-semibold py-2 px-4 text-center tracking-wide">
+    From Drawing to Delivery &bull; Reliable Sourcing, Dependable Supply
+  </div>
+
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-3">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center p-1.5 shadow-md">
+          <img src="logo.png" alt="SJ Componentra" class="w-full h-full object-contain" onerror="this.outerHTML='<span class=\'text-amber-400 font-extrabold text-sm\'>SJ</span>'">
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-navy text-base tracking-tight">SJ Componentra</div>
+          <div class="text-[10px] font-bold text-electric tracking-[0.18em] uppercase">Private Limited</div>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold"><a href="index.html" class="text-slate-700 hover:text-electric transition">Home</a>
+<a href="about.html" class="text-slate-700 hover:text-electric transition">About</a>
+<a href="products.html" class="text-slate-700 hover:text-electric transition">Products</a>
+<a href="brands.html" class="text-slate-700 hover:text-electric transition">Brands</a>
+<a href="services.html" class="text-slate-700 hover:text-electric transition">Services</a>
+<a href="process.html" class="text-electric font-bold transition">How We Work</a>
+<a href="blog.html" class="text-slate-700 hover:text-electric transition">Blog</a>
+<a href="career.html" class="text-slate-700 hover:text-electric transition">Career</a>
+<a href="contact.html" class="text-slate-700 hover:text-electric transition">Contact</a></nav>
+      <div class="flex items-center gap-3">
+        <a href="contact.html" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-navy to-royal hover:from-royal hover:to-electric text-white text-sm font-bold px-5 py-2.5 rounded-xl transition shadow">Get a Quote</a>
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-slate-200"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 text-sm font-semibold"><a href="index.html" class="block py-2 text-slate-700 hover:text-electric">Home</a>
+<a href="about.html" class="block py-2 text-slate-700 hover:text-electric">About</a>
+<a href="products.html" class="block py-2 text-slate-700 hover:text-electric">Products</a>
+<a href="brands.html" class="block py-2 text-slate-700 hover:text-electric">Brands</a>
+<a href="services.html" class="block py-2 text-slate-700 hover:text-electric">Services</a>
+<a href="process.html" class="block py-2 text-electric font-bold">How We Work</a>
+<a href="blog.html" class="block py-2 text-slate-700 hover:text-electric">Blog</a>
+<a href="career.html" class="block py-2 text-slate-700 hover:text-electric">Career</a>
+<a href="contact.html" class="block py-2 text-slate-700 hover:text-electric">Contact</a></div>
+  </header>
+
+  <main class="flex-1">
+  <section class="bg-gradient-to-r from-navy to-royal text-white py-14"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-xs font-bold text-amber-400 tracking-[0.2em] uppercase">How We Work</div><h1 class="text-4xl font-extrabold mt-2">A Clear 13-Step Journey</h1></div></section>
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><div class="text-xs font-extrabold text-electric uppercase">Phase 1 &bull; Steps 1–5</div><h2 class="font-bold text-xl text-navy mt-1">Quotation</h2><ul class="text-sm text-slate-600 mt-4 space-y-2 list-disc list-inside"><li>Customer sends RFQ</li><li>SJ sends RFQ to supplier</li><li>Supplier shares quote</li><li>SJ sends quote to customer</li><li>Price finalization</li></ul></div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><div class="text-xs font-extrabold text-amber-600 uppercase">Phase 2 &bull; Steps 6–7</div><h2 class="font-bold text-xl text-navy mt-1">Ordering</h2><ul class="text-sm text-slate-600 mt-4 space-y-2 list-disc list-inside"><li>Customer issues PO to SJ</li><li>SJ issues PO to supplier</li></ul></div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><div class="text-xs font-extrabold text-electric uppercase">Phase 3 &bull; Steps 8–10</div><h2 class="font-bold text-xl text-navy mt-1">Supply</h2><ul class="text-sm text-slate-600 mt-4 space-y-2 list-disc list-inside"><li>Supplier dispatches to SJ</li><li>Material received at SJ</li><li>Dispatched to customer</li></ul></div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><div class="text-xs font-extrabold text-amber-600 uppercase">Phase 4 &bull; Steps 11–13</div><h2 class="font-bold text-xl text-navy mt-1">Payment</h2><ul class="text-sm text-slate-600 mt-4 space-y-2 list-disc list-inside"><li>Invoice raised to customer</li><li>Customer pays SJ</li><li>SJ pays supplier</li></ul></div>
+  </section>
+</main>
+
+  <footer class="bg-navy text-slate-300 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+      <div>
+        <div class="font-extrabold text-white text-lg">SJ Componentra</div>
+        <div class="text-[11px] font-bold text-amber-400 tracking-[0.18em] uppercase mt-0.5">Private Limited</div>
+        <p class="text-xs text-slate-400 mt-3 leading-relaxed">Trading &bull; Sourcing &bull; Managed Manufacturing for Automotive, EV &amp; Battery, Home Appliances, Electrical &amp; Industrial sectors.</p>
+      </div>
+      <div>
+        <div class="font-bold text-white mb-3">Quick Links</div>
+        <ul class="space-y-1.5 text-xs">
+          <li><a href="about.html" class="hover:text-amber-400">About Us</a></li>
+          <li><a href="products.html" class="hover:text-amber-400">Products</a></li>
+          <li><a href="brands.html" class="hover:text-amber-400">Brands</a></li>
+          <li><a href="services.html" class="hover:text-amber-400">Services</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-bold text-white mb-3">Company</div>
+        <ul class="space-y-1.5 text-xs">
+          <li><a href="process.html" class="hover:text-amber-400">How We Work</a></li>
+          <li><a href="blog.html" class="hover:text-amber-400">Blog</a></li>
+          <li><a href="career.html" class="hover:text-amber-400">Career</a></li>
+          <li><a href="admin.html" class="hover:text-amber-400">Admin Panel</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-bold text-white mb-3">Contact</div>
+        <p class="text-xs">+91 92208 10227<br>sales@sjcomponentra.com<br>Sector 49, Barola, Noida – 201304</p>
+        <p class="text-[11px] text-amber-400 font-bold mt-2">GSTIN: 09ABVCS6431L1ZH</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-slate-400">&copy; 2026 SJ Componentra Private Limited. All rights reserved.</div>
+  </footer>
+
+  <a href="https://wa.me/919220810227" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center transition transform hover:scale-110">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+
+  <script src="config.js"></script>
+  <script src="products-data.js"></script>
+  <script src="app-v4.js"></script>
+</body>
+</html>
