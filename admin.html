@@ -3,23 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A-to-Z Admin CMS | SJ Componentra</title>
+  <title>Full Website CMS | SJ Componentra</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = { theme: { extend: { fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] }, colors: { navy: '#0B132B', electric: '#2563EB' } } } }
   </script>
 </head>
 <body class="bg-[#F6F8FC] text-slate-800 min-h-screen">
-  <!-- TOP BAR -->
   <header class="bg-navy text-white px-6 py-4 flex items-center justify-between shadow-md sticky top-0 z-30">
     <div class="flex items-center gap-3">
       <div class="w-9 h-9 rounded-lg bg-amber-400 text-navy font-extrabold flex items-center justify-center">SJ</div>
       <div>
-        <div class="font-extrabold text-base leading-tight">SJ Componentra CMS</div>
-        <div class="text-[10px] text-amber-400 uppercase tracking-widest font-bold">Full Website Control Panel</div>
+        <div class="font-extrabold text-base leading-tight">SJ Componentra Full CMS</div>
+        <div class="text-[10px] text-amber-400 uppercase tracking-widest font-bold">Edit Every Page, Heading, Image &amp; Team Member</div>
       </div>
     </div>
     <div class="flex items-center gap-4 text-sm">
@@ -28,106 +26,137 @@
     </div>
   </header>
 
-  <!-- LOGIN VIEW -->
+  <!-- LOGIN -->
   <div id="login-view" class="max-w-md mx-auto mt-20 bg-white border border-slate-200 rounded-3xl p-8 shadow-xl">
     <h1 class="text-2xl font-extrabold text-navy">Admin Login</h1>
-    <p class="text-xs text-slate-500 mt-1 mb-6">Sign in with your Supabase admin email &amp; password.</p>
+    <p class="text-xs text-slate-500 mt-1 mb-6">Sign in with your Supabase admin account.</p>
     <form id="login-form" class="space-y-4">
-      <input name="email" type="email" required placeholder="Admin Email" class="w-full px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-electric">
-      <input name="password" type="password" required placeholder="Password" class="w-full px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-electric">
+      <input name="email" type="email" required placeholder="Admin Email" class="w-full px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm">
+      <input name="password" type="password" required placeholder="Password" class="w-full px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-sm">
       <button type="submit" class="w-full bg-navy hover:bg-electric text-white font-bold py-3 rounded-xl transition">Sign In</button>
     </form>
     <div id="login-err" class="hidden mt-3 text-xs text-red-600 font-semibold"></div>
   </div>
 
-  <!-- DASHBOARD VIEW -->
-  <div id="dash-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- DASHBOARD -->
+  <div id="dash-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
     <!-- TABS -->
-    <div class="flex flex-wrap gap-2 mb-6 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
-      <button data-tab="homepage" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-navy text-white">Homepage &amp; Hero</button>
-      <button data-tab="social" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">Contact &amp; Social Links</button>
-      <button data-tab="menu" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">Menu Bar</button>
-      <button data-tab="categories" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">Categories</button>
-      <button data-tab="products" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">Products (1-3 Photos)</button>
-      <button data-tab="enquiries" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">RFQ Enquiries</button>
+    <div class="flex flex-wrap gap-2 mb-6 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm text-xs sm:text-sm">
+      <button data-tab="homepage" class="tab-btn px-3.5 py-2 rounded-xl font-bold bg-navy text-white">Homepage &amp; Hero</button>
+      <button data-tab="about" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-slate-600 hover:bg-slate-100">About &amp; Team</button>
+      <button data-tab="pages" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-slate-600 hover:bg-slate-100">All Page Headings</button>
+      <button data-tab="social" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-slate-600 hover:bg-slate-100">Contact &amp; Social</button>
+      <button data-tab="menu" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-slate-600 hover:bg-slate-100">Menu &amp; Footer</button>
+      <button data-tab="categories" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-slate-600 hover:bg-slate-100">Categories</button>
+      <button data-tab="products" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-slate-600 hover:bg-slate-100">Products (1-3 Photos)</button>
+      <button data-tab="enquiries" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-slate-600 hover:bg-slate-100">RFQ Enquiries</button>
     </div>
 
     <div id="global-toast" class="hidden fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-5 py-3 rounded-xl text-sm font-bold shadow-xl"></div>
 
     <!-- TAB 1: HOMEPAGE & HERO -->
-    <div id="tab-homepage" class="tab-panel bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
-      <h2 class="text-xl font-extrabold text-navy">Homepage &amp; Hero Settings</h2>
-      <form id="settings-homepage-form" class="grid sm:grid-cols-2 gap-4 text-sm">
-        <div class="sm:col-span-2">
-          <label class="text-xs font-bold text-slate-600">Top Announcement Strip</label>
-          <input data-key="top_strip" placeholder="From Drawing to Delivery • Reliable Sourcing, Dependable Supply" class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl">
-        </div>
-        <div class="sm:col-span-2">
-          <label class="text-xs font-bold text-slate-600">Hero Heading</label>
-          <input data-key="hero_title" placeholder="Your Trusted B2B Sourcing & Supply Partner" class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl">
-        </div>
-        <div class="sm:col-span-2">
-          <label class="text-xs font-bold text-slate-600">Hero Subtext</label>
-          <textarea data-key="hero_subtitle" rows="2" class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea>
-        </div>
-        <div>
-          <label class="text-xs font-bold text-slate-600">Hero Badge Text</label>
-          <input data-key="hero_badge" placeholder="Complete Range, One Source" class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl">
-        </div>
-        <div>
-          <label class="text-xs font-bold text-slate-600">Stat 1 (Women-Led)</label>
-          <input data-key="stat_1" placeholder="Women-Led | Dedicated Team" class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl">
-        </div>
-        <div class="sm:col-span-2 pt-2">
-          <button type="submit" class="bg-amber-400 hover:bg-amber-500 text-navy font-extrabold px-6 py-3 rounded-xl">Save Homepage Settings</button>
-        </div>
+    <div id="tab-homepage" class="tab-panel bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+      <h2 class="text-xl font-extrabold text-navy mb-4">Homepage, Hero &amp; 4-Image Slider</h2>
+      <form class="settings-form grid sm:grid-cols-2 gap-4 text-sm">
+        <div class="sm:col-span-2"><label class="text-xs font-bold text-slate-600">Top Announcement Strip</label><input data-key="top_strip" placeholder="From Drawing to Delivery • Reliable Sourcing, Dependable Supply" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div class="sm:col-span-2"><label class="text-xs font-bold text-slate-600">Hero Heading</label><input data-key="hero_title" placeholder="Your Trusted B2B Sourcing & Supply Partner" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div class="sm:col-span-2"><label class="text-xs font-bold text-slate-600">Hero Subtext</label><textarea data-key="hero_subtitle" rows="2" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></textarea></div>
+        <div><label class="text-xs font-bold text-slate-600">Hero Badge Text</label><input data-key="hero_badge" placeholder="Complete Range, One Source" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Why Section Heading</label><input data-key="why_title" placeholder="Sourcing Made Simple. Supply You Can Trust." class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Hero Slide 1 Image URL</label><input data-key="slide_1_img" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border rounded-xl text-xs"></div>
+        <div><label class="text-xs font-bold text-slate-600">Hero Slide 1 Caption</label><input data-key="slide_1_cap" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border rounded-xl text-xs"></div>
+        <div><label class="text-xs font-bold text-slate-600">Hero Slide 2 Image URL</label><input data-key="slide_2_img" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border rounded-xl text-xs"></div>
+        <div><label class="text-xs font-bold text-slate-600">Hero Slide 2 Caption</label><input data-key="slide_2_cap" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border rounded-xl text-xs"></div>
+        <div><label class="text-xs font-bold text-slate-600">Hero Slide 3 Image URL</label><input data-key="slide_3_img" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border rounded-xl text-xs"></div>
+        <div><label class="text-xs font-bold text-slate-600">Hero Slide 3 Caption</label><input data-key="slide_3_cap" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border rounded-xl text-xs"></div>
+        <div><label class="text-xs font-bold text-slate-600">Hero Slide 4 Image URL</label><input data-key="slide_4_img" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border rounded-xl text-xs"></div>
+        <div><label class="text-xs font-bold text-slate-600">Hero Slide 4 Caption</label><input data-key="slide_4_cap" class="w-full mt-1 px-3 py-2 bg-[#F6F8FC] border rounded-xl text-xs"></div>
+        <div class="sm:col-span-2 pt-2"><button type="submit" class="bg-amber-400 hover:bg-amber-500 text-navy font-extrabold px-6 py-3 rounded-xl">Save Homepage Settings</button></div>
       </form>
     </div>
 
-    <!-- TAB 2: CONTACT & SOCIAL LINKS -->
-    <div id="tab-social" class="tab-panel hidden bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
-      <h2 class="text-xl font-extrabold text-navy">Contact Details &amp; Social Media Links</h2>
-      <form id="settings-social-form" class="grid sm:grid-cols-2 gap-4 text-sm">
-        <div><label class="text-xs font-bold text-slate-600">Phone / WhatsApp Number</label><input data-key="contact_phone" placeholder="+91 92208 10227" class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl"></div>
-        <div><label class="text-xs font-bold text-slate-600">Email Address</label><input data-key="contact_email" placeholder="sales@sjcomponentra.com" class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl"></div>
-        <div class="sm:col-span-2"><label class="text-xs font-bold text-slate-600">Office Address</label><textarea data-key="contact_address" rows="2" class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea></div>
-        <div><label class="text-xs font-bold text-slate-600">GSTIN</label><input data-key="contact_gstin" placeholder="09ABVCS6431L1ZH" class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl"></div>
-        <div><label class="text-xs font-bold text-slate-600">Google Maps Link</label><input data-key="contact_map_url" placeholder="https://maps.google.com/..." class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl"></div>
-        <div><label class="text-xs font-bold text-slate-600">LinkedIn URL</label><input data-key="social_linkedin" placeholder="https://linkedin.com/company/..." class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl"></div>
-        <div><label class="text-xs font-bold text-slate-600">Instagram URL</label><input data-key="social_instagram" placeholder="https://instagram.com/..." class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl"></div>
-        <div><label class="text-xs font-bold text-slate-600">Facebook URL</label><input data-key="social_facebook" placeholder="https://facebook.com/..." class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl"></div>
-        <div><label class="text-xs font-bold text-slate-600">YouTube URL</label><input data-key="social_youtube" placeholder="https://youtube.com/..." class="w-full mt-1 px-4 py-2.5 bg-[#F6F8FC] border border-slate-200 rounded-xl"></div>
-        <div class="sm:col-span-2 pt-2">
-          <button type="submit" class="bg-amber-400 hover:bg-amber-500 text-navy font-extrabold px-6 py-3 rounded-xl">Save Contact &amp; Social Links</button>
+    <!-- TAB 2: ABOUT & TEAM MEMBERS -->
+    <div id="tab-about" class="tab-panel hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-extrabold text-navy mb-4">About Us, Mission &amp; Vision</h2>
+        <form class="settings-form grid sm:grid-cols-2 gap-4 text-sm">
+          <div class="sm:col-span-2"><label class="text-xs font-bold text-slate-600">About Heading</label><input data-key="about_title" placeholder="Your Trusted B2B Sourcing & Supply Partner" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+          <div class="sm:col-span-2"><label class="text-xs font-bold text-slate-600">Company Overview Paragraph</label><textarea data-key="about_overview" rows="3" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></textarea></div>
+          <div><label class="text-xs font-bold text-slate-600">Mission Statement</label><textarea data-key="about_mission" rows="3" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></textarea></div>
+          <div><label class="text-xs font-bold text-slate-600">Vision Statement</label><textarea data-key="about_vision" rows="3" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></textarea></div>
+          <div class="sm:col-span-2"><label class="text-xs font-bold text-slate-600">Our Belief Text</label><textarea data-key="about_belief" rows="2" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></textarea></div>
+          <div class="sm:col-span-2"><button type="submit" class="bg-amber-400 hover:bg-amber-500 text-navy font-extrabold px-6 py-3 rounded-xl">Save About Content</button></div>
+        </form>
+      </div>
+
+      <!-- TEAM MEMBERS EDITOR -->
+      <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-navy">Women-Led Leadership / Team Members</h2>
+            <p class="text-xs text-slate-500">Edit names, roles, and upload real photos for each team member.</p>
+          </div>
+          <button type="button" onclick="addTeamRow()" class="bg-navy text-white text-xs font-bold px-4 py-2 rounded-xl">+ Add Member</button>
         </div>
+        <div id="team-editor-list" class="space-y-4"></div>
+        <button type="button" onclick="saveTeamMembers()" class="mt-5 bg-amber-400 hover:bg-amber-500 text-navy font-extrabold px-6 py-3 rounded-xl text-sm">Save All Team Members</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: ALL PAGE HEADINGS -->
+    <div id="tab-pages" class="tab-panel hidden bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+      <h2 class="text-xl font-extrabold text-navy mb-4">Sub-Page Headings &amp; Subtitles</h2>
+      <form class="settings-form grid sm:grid-cols-2 gap-4 text-sm">
+        <div><label class="text-xs font-bold text-slate-600">Products Page Heading</label><input data-key="products_title" placeholder="A Complete Range. One Reliable Source." class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Brands Page Heading</label><input data-key="brands_title" placeholder="Genuine Brands. Dependable Supply." class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Services Page Heading</label><input data-key="services_title" placeholder="Sourcing & Supply Solutions Built Around You" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">How We Work Heading</label><input data-key="process_title" placeholder="A Clear 13-Step Journey" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Blog Page Heading</label><input data-key="blog_title" placeholder="Insights & Industry Updates" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Career Page Heading</label><input data-key="career_title" placeholder="Grow with SJ Componentra" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div class="sm:col-span-2"><label class="text-xs font-bold text-slate-600">Contact Page Heading</label><input data-key="contact_title" placeholder="Let's Talk About Your Requirement" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div class="sm:col-span-2 pt-2"><button type="submit" class="bg-amber-400 hover:bg-amber-500 text-navy font-extrabold px-6 py-3 rounded-xl">Save All Headings</button></div>
       </form>
     </div>
 
-    <!-- TAB 3: MENU BAR -->
+    <!-- TAB 4: CONTACT & SOCIAL -->
+    <div id="tab-social" class="tab-panel hidden bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+      <h2 class="text-xl font-extrabold text-navy mb-4">Contact Details &amp; Social Media Links</h2>
+      <form class="settings-form grid sm:grid-cols-2 gap-4 text-sm">
+        <div><label class="text-xs font-bold text-slate-600">Phone / WhatsApp</label><input data-key="contact_phone" placeholder="+91 92208 10227" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Email</label><input data-key="contact_email" placeholder="sales@sjcomponentra.com" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div class="sm:col-span-2"><label class="text-xs font-bold text-slate-600">Office Address</label><textarea data-key="contact_address" rows="2" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></textarea></div>
+        <div><label class="text-xs font-bold text-slate-600">GSTIN</label><input data-key="contact_gstin" placeholder="09ABVCS6431L1ZH" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Google Maps Link</label><input data-key="contact_map_url" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">LinkedIn URL</label><input data-key="social_linkedin" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Instagram URL</label><input data-key="social_instagram" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">Facebook URL</label><input data-key="social_facebook" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div><label class="text-xs font-bold text-slate-600">YouTube URL</label><input data-key="social_youtube" class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <div class="sm:col-span-2 pt-2"><button type="submit" class="bg-amber-400 hover:bg-amber-500 text-navy font-extrabold px-6 py-3 rounded-xl">Save Contact &amp; Social Links</button></div>
+      </form>
+    </div>
+
+    <!-- TAB 5: MENU & FOOTER -->
     <div id="tab-menu" class="tab-panel hidden bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-4">
-      <h2 class="text-xl font-extrabold text-navy">Navigation Menu Bar Labels</h2>
-      <p class="text-xs text-slate-500">Edit the text or hide any menu link across your site (stored as JSON in Supabase settings).</p>
-      <form id="settings-menu-form" class="space-y-4 text-sm">
-        <textarea id="menu-json-input" data-key="menu_items" rows="8" class="w-full font-mono text-xs p-4 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea>
-        <button type="submit" class="bg-amber-400 hover:bg-amber-500 text-navy font-extrabold px-6 py-3 rounded-xl">Save Menu Bar</button>
+      <h2 class="text-xl font-extrabold text-navy">Navigation Menu Bar &amp; Footer</h2>
+      <form class="settings-form space-y-4 text-sm">
+        <div><label class="text-xs font-bold text-slate-600">Menu Items (JSON)</label><textarea data-key="menu_items" rows="8" class="w-full font-mono text-xs p-4 mt-1 bg-[#F6F8FC] border rounded-xl"></textarea></div>
+        <div><label class="text-xs font-bold text-slate-600">Footer Copyright Text</label><input data-key="footer_copy" placeholder="© 2026 SJ Componentra Private Limited. All rights reserved." class="w-full mt-1 px-4 py-2 bg-[#F6F8FC] border rounded-xl"></div>
+        <button type="submit" class="bg-amber-400 hover:bg-amber-500 text-navy font-extrabold px-6 py-3 rounded-xl">Save Menu &amp; Footer</button>
       </form>
     </div>
 
-    <!-- TAB 4: CATEGORIES -->
+    <!-- TAB 6: CATEGORIES -->
     <div id="tab-categories" class="tab-panel hidden grid lg:grid-cols-12 gap-6">
       <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm h-fit">
         <h2 class="text-lg font-extrabold text-navy mb-4">Add / Edit Category</h2>
         <form id="category-form" class="space-y-3 text-sm">
           <input type="hidden" name="id">
-          <input name="name" required placeholder="Category Name *" class="w-full px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl">
-          <input name="slug" required placeholder="slug (e.g., switches-indicators)" class="w-full px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl">
-          <textarea name="description" rows="2" placeholder="Short description..." class="w-full px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea>
+          <input name="name" required placeholder="Category Name *" class="w-full px-3 py-2 bg-[#F6F8FC] border rounded-xl">
+          <input name="slug" required placeholder="slug (e.g., switches-indicators)" class="w-full px-3 py-2 bg-[#F6F8FC] border rounded-xl">
+          <textarea name="description" rows="2" placeholder="Short description..." class="w-full px-3 py-2 bg-[#F6F8FC] border rounded-xl"></textarea>
           <input name="image_file" type="file" accept="image/*" class="text-xs">
-          <input name="image_url" placeholder="or paste image URL" class="w-full px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl text-xs">
-          <div class="flex gap-2">
-            <button type="submit" class="flex-1 bg-amber-400 hover:bg-amber-500 text-navy font-extrabold py-2.5 rounded-xl">Save Category</button>
-            <button type="button" onclick="resetCatForm()" class="px-4 py-2.5 bg-slate-100 rounded-xl font-bold">Clear</button>
-          </div>
+          <input name="image_url" placeholder="or paste image URL" class="w-full px-3 py-2 bg-[#F6F8FC] border rounded-xl text-xs">
+          <div class="flex gap-2"><button type="submit" class="flex-1 bg-amber-400 text-navy font-extrabold py-2.5 rounded-xl">Save Category</button><button type="button" onclick="resetCatForm()" class="px-4 py-2.5 bg-slate-100 rounded-xl font-bold">Clear</button></div>
         </form>
       </div>
       <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
@@ -136,39 +165,33 @@
       </div>
     </div>
 
-    <!-- TAB 5: PRODUCTS (1-3 IMAGES) -->
+    <!-- TAB 7: PRODUCTS -->
     <div id="tab-products" class="tab-panel hidden grid lg:grid-cols-12 gap-6">
       <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm h-fit">
         <h2 id="prod-form-title" class="text-lg font-extrabold text-navy mb-4">Add New Product</h2>
         <form id="product-form" class="space-y-3 text-sm">
           <input type="hidden" name="id">
-          <select name="category_id" id="admin-cat-select" required class="w-full px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></select>
-          <input name="name" required placeholder="Product Name *" class="w-full px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl">
-          <input name="specs" placeholder="Short Specs (e.g., 16A, IP54)" class="w-full px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl">
-          <textarea name="description" rows="2" placeholder="Description..." class="w-full px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea>
-          <textarea name="features" rows="2" placeholder="Key Features (one per line)" class="w-full px-3 py-2 bg-[#F6F8FC] border border-slate-200 rounded-xl"></textarea>
+          <select name="category_id" id="admin-cat-select" required class="w-full px-3 py-2 bg-[#F6F8FC] border rounded-xl"></select>
+          <input name="name" required placeholder="Product Name *" class="w-full px-3 py-2 bg-[#F6F8FC] border rounded-xl">
+          <input name="specs" placeholder="Short Specs (e.g., 16A, IP54)" class="w-full px-3 py-2 bg-[#F6F8FC] border rounded-xl">
+          <textarea name="description" rows="2" placeholder="Description..." class="w-full px-3 py-2 bg-[#F6F8FC] border rounded-xl"></textarea>
+          <textarea name="features" rows="2" placeholder="Key Features (one per line)" class="w-full px-3 py-2 bg-[#F6F8FC] border rounded-xl"></textarea>
           <div class="bg-blue-50/60 border border-blue-100 rounded-2xl p-3 space-y-2">
             <div class="text-xs font-extrabold text-electric uppercase">Product Photos (1 to 3)</div>
             <div><label class="text-[11px] font-bold">Photo 1 (Main)</label><input name="img1" type="file" accept="image/*" class="block text-xs"><input name="image_url" placeholder="or URL" class="w-full mt-0.5 px-2 py-1 text-xs bg-white border rounded"></div>
             <div><label class="text-[11px] font-bold">Photo 2</label><input name="img2" type="file" accept="image/*" class="block text-xs"><input name="image_url_2" placeholder="or URL" class="w-full mt-0.5 px-2 py-1 text-xs bg-white border rounded"></div>
             <div><label class="text-[11px] font-bold">Photo 3</label><input name="img3" type="file" accept="image/*" class="block text-xs"><input name="image_url_3" placeholder="or URL" class="w-full mt-0.5 px-2 py-1 text-xs bg-white border rounded"></div>
           </div>
-          <div class="flex gap-2">
-            <button type="submit" id="save-prod-btn" class="flex-1 bg-amber-400 hover:bg-amber-500 text-navy font-extrabold py-2.5 rounded-xl">Save Product</button>
-            <button type="button" onclick="resetProdForm()" class="px-4 py-2.5 bg-slate-100 rounded-xl font-bold">Clear</button>
-          </div>
+          <div class="flex gap-2"><button type="submit" id="save-prod-btn" class="flex-1 bg-amber-400 text-navy font-extrabold py-2.5 rounded-xl">Save Product</button><button type="button" onclick="resetProdForm()" class="px-4 py-2.5 bg-slate-100 rounded-xl font-bold">Clear</button></div>
         </form>
       </div>
       <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
-        <div class="flex items-center justify-between gap-2 mb-4">
-          <h2 class="text-lg font-extrabold text-navy">All Products</h2>
-          <select id="admin-filter-cat" class="px-3 py-1.5 bg-[#F6F8FC] border border-slate-200 rounded-xl text-xs font-bold"></select>
-        </div>
+        <div class="flex items-center justify-between gap-2 mb-4"><h2 class="text-lg font-extrabold text-navy">All Products</h2><select id="admin-filter-cat" class="px-3 py-1.5 bg-[#F6F8FC] border rounded-xl text-xs font-bold"></select></div>
         <div id="admin-products-list" class="space-y-2.5 max-h-[580px] overflow-y-auto"></div>
       </div>
     </div>
 
-    <!-- TAB 6: RFQ ENQUIRIES -->
+    <!-- TAB 8: RFQ ENQUIRIES -->
     <div id="tab-enquiries" class="tab-panel hidden bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
       <h2 class="text-lg font-extrabold text-navy mb-4">Customer RFQ Enquiries</h2>
       <div id="admin-enquiries-list" class="space-y-3 max-h-[580px] overflow-y-auto"></div>
@@ -176,6 +199,6 @@
   </div>
 
   <script src="config.js"></script>
-  <script src="admin-v6.js"></script>
+  <script src="admin-v7.js"></script>
 </body>
 </html>
