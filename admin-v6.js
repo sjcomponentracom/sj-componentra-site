@@ -15,8 +15,10 @@ const DEFAULT_MENU = JSON.stringify([
 
 function toast(msg, isErr) {
   const el = document.getElementById('global-toast');
+  if (!el) return;
   el.textContent = msg;
   el.className = 'fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl text-sm font-bold shadow-xl text-white ' + (isErr ? 'bg-red-600' : 'bg-emerald-600');
+  el.classList.remove('hidden');
   setTimeout(function() { el.classList.add('hidden'); }, 3000);
 }
 
@@ -30,7 +32,7 @@ async function uploadMedia(file) {
 
 async function checkAuth() {
   const res = await sb.auth.getSession();
-  if (res.data.session) {
+  if (res.data && res.data.session) {
     document.getElementById('login-view').classList.add('hidden');
     document.getElementById('dash-view').classList.remove('hidden');
     document.getElementById('logout-btn').classList.remove('hidden');
@@ -57,8 +59,12 @@ async function loadAll() {
     else if (k === 'menu_items') inp.value = DEFAULT_MENU;
   });
 
-  document.getElementById('admin-cat-select').innerHTML = adminCats.map(function(x) { return '<option value="' + x.id + '">' + x.name + '</option>'; }).join('');
-  document.getElementById('admin-filter-cat').innerHTML = '<option value="all">All Categories (' + adminProds.length + ')</option>' + adminCats.map(function(x) { return '<option value="' + x.id + '">' + x.name + '</option>'; }).join('');
+  document.getElementById('admin-cat-select').innerHTML = adminCats.map(function(x) {
+    return '<option value="' + x.id + '">' + x.name + '</option>';
+  }).join('');
+  document.getElementById('admin-filter-cat').innerHTML = '<option value="all">All Categories (' + adminProds.length + ')</option>' + adminCats.map(function(x) {
+    return '<option value="' + x.id + '">' + x.name + '</option>';
+  }).join('');
   renderCats();
   renderProds();
   renderEnqs();
@@ -67,7 +73,7 @@ async function loadAll() {
 function renderCats() {
   document.getElementById('admin-cats-list').innerHTML = adminCats.map(function(c) {
     return '<div class="flex items-center gap-3 p-3 bg-[#F6F8FC] border border-slate-200 rounded-2xl">' +
-      '<img src="' + (c.image_url || 'img/cat-1.jpg') + '" class="w-12 h-12 rounded-xl object-cover bg-white border" onerror="this.style.display='none'">' +
+      '<img src="' + (c.image_url || 'img/cat-1.jpg') + '" class="w-12 h-12 rounded-xl object-cover bg-white border" onerror="this.style.display=\'none\'">' +
       '<div class="flex-1 min-w-0"><div class="font-bold text-navy truncate">' + c.name + '</div><div class="text-xs text-slate-500 truncate">' + (c.description || '') + '</div></div>' +
       '<button onclick="editCat(' + c.id + ')" class="px-3 py-1.5 bg-white border rounded-lg text-xs font-bold">Edit</button>' +
       '<button onclick="delCat(' + c.id + ')" class="px-3 py-1.5 bg-red-50 text-red-600 rounded-lg text-xs font-bold">Del</button></div>';
@@ -80,7 +86,7 @@ function renderProds() {
   document.getElementById('admin-products-list').innerHTML = list.map(function(p) {
     const c = adminCats.find(function(x) { return x.id === p.category_id; });
     return '<div class="flex items-center gap-3 p-3 bg-[#F6F8FC] border border-slate-200 rounded-2xl">' +
-      '<img src="' + (p.image_url || 'img/cat-1.jpg') + '" class="w-14 h-14 rounded-xl object-contain bg-white border p-1" onerror="this.style.display='none'">' +
+      '<img src="' + (p.image_url || 'img/cat-1.jpg') + '" class="w-14 h-14 rounded-xl object-contain bg-white border p-1" onerror="this.style.display=\'none\'">' +
       '<div class="flex-1 min-w-0"><div class="font-bold text-navy truncate">' + p.name + '</div><div class="text-[11px] text-electric font-semibold">' + (c ? c.name : '') + '</div><div class="text-xs text-slate-500 truncate">' + (p.specs || '') + '</div></div>' +
       '<button onclick="editProd(' + p.id + ')" class="px-3 py-1.5 bg-white border rounded-lg text-xs font-bold">Edit</button>' +
       '<button onclick="delProd(' + p.id + ')" class="px-3 py-1.5 bg-red-50 text-red-600 rounded-lg text-xs font-bold">Del</button></div>';
@@ -139,9 +145,15 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('logout-btn').addEventListener('click', async function() { await sb.auth.signOut(); location.reload(); });
   document.getElementById('login-form').addEventListener('submit', async function(e) {
     e.preventDefault();
-    const res = await sb.auth.signInWithPassword({ email: e.target.email.value, password: e.target.password.value });
-    if (res.error) { const el = document.getElementById('login-err'); el.classList.remove('hidden'); el.textContent = res.error.message; }
-    else checkAuth();
+    const errEl = document.getElementById('login-err');
+    errEl.classList.add('hidden');
+    const res = await sb.auth.signInWithPassword({ email: e.target.email.value.trim(), password: e.target.password.value });
+    if (res.error) {
+      errEl.classList.remove('hidden');
+      errEl.textContent = res.error.message;
+    } else {
+      await checkAuth();
+    }
   });
   ['settings-homepage-form', 'settings-social-form', 'settings-menu-form'].forEach(function(id) {
     document.getElementById(id).addEventListener('submit', function(e) { e.preventDefault(); saveSettingsForm(e.target); });
