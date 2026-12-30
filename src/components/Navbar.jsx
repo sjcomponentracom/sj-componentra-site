@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, Menu, X, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CATEGORIES } from '../data/catalog';
+import SJLogo from './SJLogo';
 
 export default function Navbar() {
   const [openProducts, setOpenProducts] = useState(false);
@@ -20,19 +21,9 @@ export default function Navbar() {
   const allItems = useMemo(() => {
     const list = [];
     CATEGORIES.forEach((cat) => {
-      list.push({
-        type: 'Category',
-        name: cat.name,
-        sub: cat.domain,
-        url: `/products/${cat.slug}`,
-      });
+      list.push({ type: 'Category', name: cat.name, sub: cat.domain, url: `/products/${cat.slug}` });
       cat.items.forEach((it) => {
-        list.push({
-          type: 'Product',
-          name: it.name,
-          sub: cat.name,
-          url: `/products/${cat.slug}/${it.slug}`,
-        });
+        list.push({ type: 'Product', name: it.name, sub: cat.name, url: `/products/${cat.slug}/${it.slug}` });
       });
     });
     return list;
@@ -41,19 +32,15 @@ export default function Navbar() {
   const searchResults = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return allItems
-      .filter((item) => item.name.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q))
-      .slice(0, 8);
+    return allItems.filter((i) => i.name.toLowerCase().includes(q) || i.sub.toLowerCase().includes(q)).slice(0, 8);
   }, [query, allItems]);
 
   useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (searchRef.current && !searchRef.current.contains(e.target)) {
-        setShowSearch(false);
-      }
+    const close = (e) => {
+      if (searchRef.current && !searchRef.current.contains(e.target)) setShowSearch(false);
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
   }, []);
 
   const handleSelect = (url) => {
@@ -67,15 +54,8 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="w-10 h-10 rounded-lg bg-charcoal border border-gold/40 flex items-center justify-center overflow-hidden p-1.5 shrink-0">
-            <img
-              src="/logo.png"
-              alt="SJ Componentra Logo"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-              className="w-full h-full object-contain"
-            />
+          <div className="w-10 h-10 rounded-lg bg-charcoal border border-gold/50 flex items-center justify-center shrink-0 shadow-sm">
+            <SJLogo className="w-7 h-7" />
           </div>
           <div className="leading-tight hidden sm:block">
             <div className="font-extrabold text-lg tracking-tight text-charcoal">
@@ -87,7 +67,6 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Global Live Product Search Box */}
         <div ref={searchRef} className="relative flex-1 max-w-xs sm:max-w-sm">
           <div className="flex items-center border border-gray-300 rounded-md bg-surface focus-within:border-gold focus-within:ring-1 focus-within:ring-gold/40 px-2.5 py-1.5 transition">
             <Search className="w-4 h-4 text-gray-500 shrink-0" />
@@ -95,10 +74,7 @@ export default function Navbar() {
               type="text"
               value={query}
               onFocus={() => setShowSearch(true)}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setShowSearch(true);
-              }}
+              onChange={(e) => { setQuery(e.target.value); setShowSearch(true); }}
               placeholder="Search products, busbars, fuses..."
               className="w-full bg-transparent text-xs sm:text-sm text-charcoal placeholder:text-gray-400 focus:outline-none px-2"
             />
@@ -137,11 +113,7 @@ export default function Navbar() {
         <nav className="hidden lg:flex items-center gap-5 text-sm font-medium shrink-0">
           <Link to="/" className={`${isActive('/')} hover:text-gold transition`}>Home</Link>
           <Link to="/about" className={`${isActive('/about')} hover:text-gold transition`}>About</Link>
-          <div
-            className="relative"
-            onMouseEnter={() => setOpenProducts(true)}
-            onMouseLeave={() => setOpenProducts(false)}
-          >
+          <div className="relative" onMouseEnter={() => setOpenProducts(true)} onMouseLeave={() => setOpenProducts(false)}>
             <button
               type="button"
               onClick={() => setOpenProducts((v) => !v)}
@@ -160,20 +132,11 @@ export default function Navbar() {
                   transition={{ duration: 0.16 }}
                   className="absolute right-0 top-full w-80 bg-white border border-gray-200 shadow-xl rounded-md py-2 max-h-[75vh] overflow-y-auto"
                 >
-                  <Link
-                    to="/products"
-                    onClick={() => setOpenProducts(false)}
-                    className="block px-4 py-2 text-sm font-semibold text-gold border-b border-gray-100 hover:bg-surface"
-                  >
+                  <Link to="/products" onClick={() => setOpenProducts(false)} className="block px-4 py-2 text-sm font-semibold text-gold border-b border-gray-100 hover:bg-surface">
                     All Product Categories
                   </Link>
                   {CATEGORIES.map((cat) => (
-                    <Link
-                      key={cat.slug}
-                      to={`/products/${cat.slug}`}
-                      onClick={() => setOpenProducts(false)}
-                      className="block px-4 py-2 text-sm text-charcoal hover:bg-surface hover:text-gold transition"
-                    >
+                    <Link key={cat.slug} to={`/products/${cat.slug}`} onClick={() => setOpenProducts(false)} className="block px-4 py-2 text-sm text-charcoal hover:bg-surface hover:text-gold transition">
                       {cat.name}
                     </Link>
                   ))}
@@ -188,52 +151,30 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center shrink-0">
-          <Link
-            to="/contact"
-            className="bg-gold text-charcoal font-semibold text-sm px-4 py-2 rounded-md hover:bg-gold-hover active:scale-[0.98] transition shadow-sm"
-          >
+          <Link to="/contact" className="bg-gold text-charcoal font-semibold text-sm px-4 py-2 rounded-md hover:bg-gold-hover active:scale-[0.98] transition shadow-sm">
             Submit RFQ
           </Link>
         </div>
 
-        <button
-          type="button"
-          className="lg:hidden p-2 text-charcoal shrink-0"
-          aria-label="Toggle Menu"
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
+        <button type="button" className="lg:hidden p-2 text-charcoal shrink-0" aria-label="Toggle Menu" onClick={() => setMobileOpen(!mobileOpen)}>
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="lg:hidden bg-white border-t border-gray-200 px-4 overflow-hidden"
-          >
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="lg:hidden bg-white border-t border-gray-200 px-4 overflow-hidden">
             <div className="py-4 space-y-1 max-h-[80vh] overflow-y-auto">
               <Link to="/" onClick={() => setMobileOpen(false)} className="block py-2.5 text-sm font-medium border-b border-gray-100">Home</Link>
               <Link to="/about" onClick={() => setMobileOpen(false)} className="block py-2.5 text-sm font-medium border-b border-gray-100">About Us</Link>
-              <button
-                type="button"
-                onClick={() => setMobileProductsOpen((v) => !v)}
-                className="w-full flex items-center justify-between py-2.5 text-sm font-medium border-b border-gray-100"
-              >
+              <button type="button" onClick={() => setMobileProductsOpen((v) => !v)} className="w-full flex items-center justify-between py-2.5 text-sm font-medium border-b border-gray-100">
                 <span>Products</span>
                 <ChevronDown className={`w-4 h-4 transition ${mobileProductsOpen ? 'rotate-180' : ''}`} />
               </button>
               {mobileProductsOpen && (
                 <div className="pl-3 py-1 space-y-1 bg-surface rounded">
                   {CATEGORIES.map((c) => (
-                    <Link
-                      key={c.slug}
-                      to={`/products/${c.slug}`}
-                      onClick={() => setMobileOpen(false)}
-                      className="block py-1.5 text-xs text-gray-700 hover:text-gold"
-                    >
+                    <Link key={c.slug} to={`/products/${c.slug}`} onClick={() => setMobileOpen(false)} className="block py-1.5 text-xs text-gray-700 hover:text-gold">
                       {c.name}
                     </Link>
                   ))}
@@ -244,11 +185,7 @@ export default function Navbar() {
               <Link to="/blog" onClick={() => setMobileOpen(false)} className="block py-2.5 text-sm font-medium border-b border-gray-100">Blog</Link>
               <Link to="/careers" onClick={() => setMobileOpen(false)} className="block py-2.5 text-sm font-medium border-b border-gray-100">Careers</Link>
               <Link to="/contact" onClick={() => setMobileOpen(false)} className="block py-2.5 text-sm font-medium border-b border-gray-100">Contact</Link>
-              <Link
-                to="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="block mt-3 py-3 text-center bg-gold text-charcoal font-semibold rounded-md text-sm"
-              >
+              <Link to="/contact" onClick={() => setMobileOpen(false)} className="block mt-3 py-3 text-center bg-gold text-charcoal font-semibold rounded-md text-sm">
                 Submit RFQ
               </Link>
             </div>

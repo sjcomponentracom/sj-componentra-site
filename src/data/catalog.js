@@ -14,6 +14,26 @@ export const DEFAULT_COMPANY = {
 
 const mkSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
+// Distinct industrial visuals mapped per category & item (no duplicate car photos)
+const IMG_POOL = {
+  fasteners: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',
+  bolts: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80',
+  rubber: 'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=80',
+  plastic: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=80',
+  metal: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&q=80',
+  ev: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80',
+  battery: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80',
+  busbar: 'https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=900&q=80',
+  wires: 'https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=900&q=80',
+  connectors: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+  fuses: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80',
+  switches: 'https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=900&q=80',
+  protection: 'https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=900&q=80',
+  harness: 'https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=900&q=80',
+  tools: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=80',
+  workshop: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80',
+};
+
 export const CATEGORIES = [
   {
     slug: 'fasteners-hardware',
@@ -21,22 +41,21 @@ export const CATEGORIES = [
     name: 'Fasteners & Hardware',
     domain: 'Mechanical & Hardware',
     description:
-      'Standard and customized fastening components — nuts, bolts, screws, washers and self-clinching fasteners for automotive, EV, electrical and industrial applications.',
-    image_url:
-      'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',
+      'Standard and customized fastening components — nuts, bolts, screws, washers and self-clinching fasteners.',
+    image_url: IMG_POOL.fasteners,
     items: [
-      { name: 'Screws', desc: 'Standard & custom industrial screws in steel, SS and brass finishes.' },
-      { name: 'Rivets & Anchors', desc: 'Blind rivets, hollow rivets and expansion anchors.' },
-      { name: 'Bolts', desc: 'Hex, flange, carriage and high-tensile bolts.' },
-      { name: 'Clips, Pins & Hooks', desc: 'Retaining clips, dowel pins and spring hooks.' },
-      { name: 'Spacers & Standoffs', desc: 'Threaded and unthreaded metal/nylon standoffs.' },
-      { name: 'Studs & Bushings', desc: 'Welding studs and precision bushings.' },
-      { name: 'Washers', desc: 'Flat, spring, lock and sealing washers.' },
-      { name: 'Weld Screws & Nuts', desc: 'Projection weld screws and weld nuts for sheet metal.' },
-      { name: 'Nuts', desc: 'Hex, nyloc, flange, cage and T-nuts.' },
-      { name: 'Machine Screws', desc: 'Pan, CSK, truss and slotted machine screws.' },
-      { name: 'Socket Allen Screws', desc: 'Socket head cap, button and grub screws.' },
-      { name: 'Self-Clinching Fasteners', desc: 'PEM-type studs, nuts and standoffs for enclosures.' },
+      { name: 'Screws', desc: 'Standard & custom industrial screws in steel, SS and brass finishes.', img: IMG_POOL.fasteners },
+      { name: 'Rivets & Anchors', desc: 'Blind rivets, hollow rivets and expansion anchors.', img: IMG_POOL.bolts },
+      { name: 'Bolts', desc: 'Hex, flange, carriage and high-tensile bolts.', img: IMG_POOL.metal },
+      { name: 'Clips, Pins & Hooks', desc: 'Retaining clips, dowel pins and spring hooks.', img: IMG_POOL.fasteners },
+      { name: 'Spacers & Standoffs', desc: 'Threaded and unthreaded metal/nylon standoffs.', img: IMG_POOL.plastic },
+      { name: 'Studs & Bushings', desc: 'Welding studs and precision bushings.', img: IMG_POOL.bolts },
+      { name: 'Washers', desc: 'Flat, spring, lock and sealing washers.', img: IMG_POOL.metal },
+      { name: 'Weld Screws & Nuts', desc: 'Projection weld screws and weld nuts for sheet metal.', img: IMG_POOL.fasteners },
+      { name: 'Nuts', desc: 'Hex, nyloc, flange, cage and T-nuts.', img: IMG_POOL.bolts },
+      { name: 'Machine Screws', desc: 'Pan, CSK, truss and slotted machine screws.', img: IMG_POOL.metal },
+      { name: 'Socket Allen Screws', desc: 'Socket head cap, button and grub screws.', img: IMG_POOL.fasteners },
+      { name: 'Self-Clinching Fasteners', desc: 'PEM-type studs, nuts and standoffs for enclosures.', img: IMG_POOL.bolts },
     ],
   },
   {
@@ -45,14 +64,13 @@ export const CATEGORIES = [
     name: 'Rubber, Plastic & Sheet Metal',
     domain: 'Mechanical & Hardware',
     description:
-      'Custom component development through moulding, extrusion and fabrication — prototype-to-production support.',
-    image_url:
-      'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&q=80',
+      'Custom component development through moulding, extrusion and fabrication.',
+    image_url: IMG_POOL.rubber,
     items: [
-      { name: 'Rubber Components', desc: 'Grommets, bushes, boots, vibration dampers and seals.' },
-      { name: 'Plastic Components', desc: 'Custom injection-moulded housings, brackets and clips.' },
-      { name: 'PVC & Silicone Components', desc: 'Tubing, extruded profiles and high-temp sleeves.' },
-      { name: 'Sheet Metal Components', desc: 'Washers, springs, stampings and fabricated brackets.' },
+      { name: 'Rubber Components', desc: 'Grommets, bushes, boots, vibration dampers and seals.', img: IMG_POOL.rubber },
+      { name: 'Plastic Components', desc: 'Custom injection-moulded housings, brackets and clips.', img: IMG_POOL.plastic },
+      { name: 'PVC & Silicone Components', desc: 'Tubing, extruded profiles and high-temp sleeves.', img: IMG_POOL.protection },
+      { name: 'Sheet Metal Components', desc: 'Washers, springs, stampings and fabricated brackets.', img: IMG_POOL.metal },
     ],
   },
   {
@@ -60,19 +78,17 @@ export const CATEGORIES = [
     number: '03',
     name: 'EV Components (2W, 3W & 4W)',
     domain: 'EV & Battery',
-    description:
-      'Electrical, electronic and vehicle components and accessories for electric two-, three- and four-wheelers.',
-    image_url:
-      'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80',
+    description: 'Electrical, electronic and vehicle components for electric 2W, 3W & 4W.',
+    image_url: IMG_POOL.ev,
     items: [
-      { name: 'Instrument Clusters & Speedometers', desc: 'CAN and non-CAN digital instrument clusters.' },
-      { name: 'Controllers & Chargers', desc: 'BLDC/PMSM motor controllers and smart EV chargers.' },
-      { name: 'DC-DC Converters', desc: 'Isolated and non-isolated DC-DC converters for EV packs.' },
-      { name: 'Hub & Mid-Drive Motors', desc: 'High-efficiency electric motors for 2W & 3W.' },
-      { name: 'GPS Trackers, Throttles & Lighting', desc: 'Telematics, hall throttles and LED lighting.' },
-      { name: 'LV & HV Wire Harnesses', desc: 'Complete vehicle low-voltage and high-voltage harnesses.' },
-      { name: 'Battery Enclosures', desc: 'Standard and custom metal/aluminium battery casings.' },
-      { name: 'Vehicle Parts & Accessories', desc: 'Tyres, shock absorbers, disc pads, mirrors, switches and gaskets.' },
+      { name: 'Instrument Clusters & Speedometers', desc: 'CAN and non-CAN digital instrument clusters.', img: IMG_POOL.ev },
+      { name: 'Controllers & Chargers', desc: 'BLDC/PMSM motor controllers and smart EV chargers.', img: IMG_POOL.fuses },
+      { name: 'DC-DC Converters', desc: 'Isolated and non-isolated DC-DC converters for EV packs.', img: IMG_POOL.connectors },
+      { name: 'Hub & Mid-Drive Motors', desc: 'High-efficiency electric motors for 2W & 3W.', img: IMG_POOL.metal },
+      { name: 'GPS Trackers, Throttles & Lighting', desc: 'Telematics, hall throttles and LED lighting.', img: IMG_POOL.switches },
+      { name: 'LV & HV Wire Harnesses', desc: 'Complete vehicle low-voltage and high-voltage harnesses.', img: IMG_POOL.harness },
+      { name: 'Battery Enclosures', desc: 'Standard and custom metal/aluminium battery casings.', img: IMG_POOL.battery },
+      { name: 'Vehicle Parts & Accessories', desc: 'Tyres, shock absorbers, disc pads, mirrors and gaskets.', img: IMG_POOL.rubber },
     ],
   },
   {
@@ -80,17 +96,15 @@ export const CATEGORIES = [
     number: '04',
     name: 'EV Battery Components',
     domain: 'EV & Battery',
-    description:
-      'Insulation, protection and electrical components engineered for EV battery packs.',
-    image_url:
-      'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80',
+    description: 'Insulation, protection and electrical components for EV battery packs.',
+    image_url: IMG_POOL.battery,
     items: [
-      { name: 'Insulation & Protection', desc: 'Thermal insulation sheets, battery heat shields and polycarbonate cell insulators.' },
-      { name: 'Battery Wiring Harnesses', desc: 'Cell monitoring, voltage sensing, temperature sensor, BMS and HV harnesses.' },
-      { name: 'Enclosures & Casings', desc: 'Standard and custom EV battery enclosures and casings.' },
-      { name: 'Busbars', desc: 'Aluminium, copper and laminated flexible busbars.' },
-      { name: 'Electrical Components', desc: 'Connectors, contactors, charging sockets, sensors, relays and fuses.' },
-      { name: 'Mounting & Sealing', desc: 'Studs, IP-rated cable glands, sealing solutions, gaskets, clips and bolts.' },
+      { name: 'Insulation & Protection', desc: 'Thermal insulation sheets, heat shields and cell insulators.', img: IMG_POOL.protection },
+      { name: 'Battery Wiring Harnesses', desc: 'BMS, cell monitoring, voltage & temp sensing harnesses.', img: IMG_POOL.harness },
+      { name: 'Enclosures & Casings', desc: 'Standard and custom EV battery enclosures.', img: IMG_POOL.battery },
+      { name: 'Busbars', desc: 'Aluminium, copper and laminated flexible busbars.', img: IMG_POOL.busbar },
+      { name: 'Electrical Components', desc: 'Connectors, contactors, charging sockets, relays and fuses.', img: IMG_POOL.fuses },
+      { name: 'Mounting & Sealing', desc: 'Studs, IP-rated cable glands, gaskets, clips and bolts.', img: IMG_POOL.fasteners },
     ],
   },
   {
@@ -98,17 +112,15 @@ export const CATEGORIES = [
     number: '05',
     name: 'EV Busbar Solutions',
     domain: 'EV & Battery',
-    description:
-      'Compact, application-specific power distribution for cell-to-cell, module-to-module and pack HV distribution.',
-    image_url:
-      'https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=900&q=80',
+    description: 'Compact power distribution for cell-to-cell, module-to-module and pack HV distribution.',
+    image_url: IMG_POOL.busbar,
     items: [
-      { name: 'Aluminium Busbar', desc: 'Lightweight with application-specific surface treatment.' },
-      { name: 'Copper Busbar', desc: 'High electrical conductivity with plating as required.' },
-      { name: 'Flexible Busbar', desc: 'Laminated or braided copper for vibration-safe connections.' },
-      { name: 'Cable Busbar', desc: 'Flexible cable-based connections with crimped lugs.' },
-      { name: 'NMC Cell Busbar', desc: 'Rigid precision busbars for cell-to-cell connection.' },
-      { name: 'Heat Sink Solutions', desc: 'Aluminium and copper heat sinks for power electronics cooling.' },
+      { name: 'Aluminium Busbar', desc: 'Lightweight with application-specific surface treatment.', img: IMG_POOL.busbar },
+      { name: 'Copper Busbar', desc: 'High electrical conductivity with plating as required.', img: IMG_POOL.wires },
+      { name: 'Flexible Busbar', desc: 'Laminated or braided copper for vibration-safe connections.', img: IMG_POOL.harness },
+      { name: 'Cable Busbar', desc: 'Flexible cable-based connections with crimped lugs.', img: IMG_POOL.connectors },
+      { name: 'NMC Cell Busbar', desc: 'Rigid precision busbars for cell-to-cell connection.', img: IMG_POOL.battery },
+      { name: 'Heat Sink Solutions', desc: 'Aluminium and copper heat sinks for power electronics cooling.', img: IMG_POOL.metal },
     ],
   },
   {
@@ -116,14 +128,12 @@ export const CATEGORIES = [
     number: '06',
     name: 'Wires & Cables',
     domain: 'Wires, Connectors & Electrical',
-    description:
-      'Automotive, EV HV, multicore, shielded and appliance wires meeting UL, H05-K, H05-7-K, IEC & IS 694 standards.',
-    image_url:
-      'https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=900&q=80',
+    description: 'Automotive, EV HV, multicore, shielded and appliance wires (UL, IEC, IS 694).',
+    image_url: IMG_POOL.wires,
     items: [
-      { name: 'Automotive & Multicore Cables', desc: 'Primary automotive wires and multicore assemblies.' },
-      { name: 'Shielded & EV HV Cables', desc: 'Orange high-voltage shielded EV cables.' },
-      { name: 'Appliance & High-Temp Wires', desc: 'PTFE, ETFE, silicone and XLPE insulated wires.' },
+      { name: 'Automotive & Multicore Cables', desc: 'Primary automotive wires and multicore assemblies.', img: IMG_POOL.wires },
+      { name: 'Shielded & EV HV Cables', desc: 'Orange high-voltage shielded EV cables.', img: IMG_POOL.harness },
+      { name: 'Appliance & High-Temp Wires', desc: 'PTFE, ETFE, silicone and XLPE insulated wires.', img: IMG_POOL.protection },
     ],
   },
   {
@@ -131,15 +141,13 @@ export const CATEGORIES = [
     number: '07',
     name: 'Terminals, Connectors & Seals',
     domain: 'Wires, Connectors & Electrical',
-    description:
-      'Standard electrical, automotive and EV charging connectors from leading global brands.',
-    image_url:
-      'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+    description: 'Standard electrical, automotive and EV charging connectors from global brands.',
+    image_url: IMG_POOL.connectors,
     items: [
-      { name: 'Automotive Connectors & Housings', desc: 'Sealed and unsealed multi-pin connector housings.' },
-      { name: 'Terminals & Ring Lugs', desc: 'Crimp terminals, blade terminals and copper lugs.' },
-      { name: 'Wire Seals & Cavity Plugs', desc: 'Waterproof silicone seals for automotive harnesses.' },
-      { name: 'EV Charging Connectors & Sockets', desc: 'AC/DC EV charging plugs, guns, male/female sockets.' },
+      { name: 'Automotive Connectors & Housings', desc: 'Sealed and unsealed multi-pin connector housings.', img: IMG_POOL.connectors },
+      { name: 'Terminals & Ring Lugs', desc: 'Crimp terminals, blade terminals and copper lugs.', img: IMG_POOL.fasteners },
+      { name: 'Wire Seals & Cavity Plugs', desc: 'Waterproof silicone seals for automotive harnesses.', img: IMG_POOL.rubber },
+      { name: 'EV Charging Connectors & Sockets', desc: 'AC/DC EV charging plugs, guns, male/female sockets.', img: IMG_POOL.ev },
     ],
   },
   {
@@ -147,14 +155,12 @@ export const CATEGORIES = [
     number: '08',
     name: 'Fuse Boxes, Fuses & Relays',
     domain: 'Wires, Connectors & Electrical',
-    description:
-      'Automotive electrical protection and switching components from reputed brands.',
-    image_url:
-      'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80',
+    description: 'Automotive electrical protection and switching components from reputed brands.',
+    image_url: IMG_POOL.fuses,
     items: [
-      { name: 'Automotive Fuses', desc: 'Micro, mini, ATO/ATC and maxi blade fuses.' },
-      { name: 'Fuse Boxes & Holders', desc: 'Automotive fuse boxes, inline and mini fuse holders.' },
-      { name: 'Relays & Flashers', desc: 'Automotive relays, micro relays and LED flashers.' },
+      { name: 'Automotive Fuses', desc: 'Micro, mini, ATO/ATC and maxi blade fuses.', img: IMG_POOL.fuses },
+      { name: 'Fuse Boxes & Holders', desc: 'Automotive fuse boxes, inline and mini fuse holders.', img: IMG_POOL.connectors },
+      { name: 'Relays & Flashers', desc: 'Automotive relays, micro relays and LED flashers.', img: IMG_POOL.switches },
     ],
   },
   {
@@ -162,16 +168,14 @@ export const CATEGORIES = [
     number: '08B',
     name: 'Switches & Indicators',
     domain: 'Wires, Connectors & Electrical',
-    description:
-      'Electrical switching components for automotive, appliance and industrial applications.',
-    image_url:
-      'https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=900&q=80',
+    description: 'Electrical switching components for automotive, appliance and industrial applications.',
+    image_url: IMG_POOL.switches,
     items: [
-      { name: 'Micro Switches', desc: 'Snap-action micro switches for compact assemblies.' },
-      { name: 'Rocker Switches', desc: 'Illuminated and non-illuminated panel rocker switches.' },
-      { name: 'Push Buttons', desc: 'Metal and plastic momentary/latching push buttons.' },
-      { name: 'Indicator Lamps', desc: 'LED panel indicator lamps in multiple voltages.' },
-      { name: 'Emergency Stop Switches', desc: 'Mushroom-head twist-release E-stop safety switches.' },
+      { name: 'Micro Switches', desc: 'Snap-action micro switches for compact assemblies.', img: IMG_POOL.switches },
+      { name: 'Rocker Switches', desc: 'Illuminated and non-illuminated panel rocker switches.', img: IMG_POOL.fuses },
+      { name: 'Push Buttons', desc: 'Metal and plastic momentary/latching push buttons.', img: IMG_POOL.connectors },
+      { name: 'Indicator Lamps', desc: 'LED panel indicator lamps in multiple voltages.', img: IMG_POOL.ev },
+      { name: 'Emergency Stop Switches', desc: 'Mushroom-head twist-release E-stop safety switches.', img: IMG_POOL.switches },
     ],
   },
   {
@@ -179,16 +183,14 @@ export const CATEGORIES = [
     number: '09',
     name: 'Electrical Protection & Plastics',
     domain: 'Wires, Connectors & Electrical',
-    description:
-      'Insulation, cable protection, busbar sleeves, heat shrink tubing and panel accessories.',
-    image_url:
-      'https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=900&q=80',
+    description: 'Insulation, cable protection, busbar sleeves, heat shrink tubing and panel accessories.',
+    image_url: IMG_POOL.protection,
     items: [
-      { name: 'Busbar Protection', desc: 'Heat-shrinkable and dipped busbar sleeves.' },
-      { name: 'Electrical & Panel Accessories', desc: 'Cable, panel and hardware accessories; cable ties.' },
-      { name: 'Heat Shrink & Insulation', desc: 'Heat shrink tubing, dual-wall tubing and insulation tapes.' },
-      { name: 'Spacers & Custom Components', desc: 'Hexagonal, nylon and threaded spacers; nylon screws; power distributor studs.' },
-      { name: 'Cable Protection', desc: 'Braided, fibreglass and silicone fibreglass sleeving; spiral wraps; corrugated conduits.' },
+      { name: 'Busbar Protection', desc: 'Heat-shrinkable and dipped busbar sleeves.', img: IMG_POOL.busbar },
+      { name: 'Electrical & Panel Accessories', desc: 'Cable, panel and hardware accessories; cable ties.', img: IMG_POOL.plastic },
+      { name: 'Heat Shrink & Insulation', desc: 'Heat shrink tubing, dual-wall tubing and insulation tapes.', img: IMG_POOL.protection },
+      { name: 'Spacers & Custom Components', desc: 'Hexagonal, nylon and threaded spacers; nylon screws.', img: IMG_POOL.fasteners },
+      { name: 'Cable Protection', desc: 'Braided, fibreglass and silicone sleeving; conduits.', img: IMG_POOL.wires },
     ],
   },
   {
@@ -196,14 +198,12 @@ export const CATEGORIES = [
     number: '10',
     name: 'Wire Harness & Power Cords',
     domain: 'Wires, Connectors & Electrical',
-    description:
-      'Managed manufacturing from prototype to bulk supply for EV, automotive and home appliances.',
-    image_url:
-      'https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=900&q=80',
+    description: 'Managed manufacturing from prototype to bulk supply for EV, auto and home appliances.',
+    image_url: IMG_POOL.harness,
     items: [
-      { name: 'EV Vehicle Harness', desc: 'LV (floor, dash, lighting) and HV (PDU, DC-DC). Battery: main, busbar, power-out and auxiliary.' },
-      { name: 'Automobile Harness', desc: 'LV (engine, ECU, chassis, door, ABS) and HV (hybrid system) battery cable harnesses.' },
-      { name: 'Home Appliance Harness & Power Cords', desc: 'For refrigerators, ACs, washing machines, microwaves, ROs. Power, USB, HDMI/VGA cords (IN/US/EU plugs).' },
+      { name: 'EV Vehicle Harness', desc: 'LV (floor, dash, lighting) and HV (PDU, DC-DC) harnesses.', img: IMG_POOL.harness },
+      { name: 'Automobile Harness', desc: 'Engine, ECU, chassis, door, ABS and hybrid battery harnesses.', img: IMG_POOL.wires },
+      { name: 'Home Appliance Harness & Power Cords', desc: 'Power, USB, HDMI/VGA cords with IN/US/EU plugs.', img: IMG_POOL.connectors },
     ],
   },
   {
@@ -211,203 +211,124 @@ export const CATEGORIES = [
     number: '11',
     name: 'Taparia, Stanley & Workshop Equipment',
     domain: 'Tools & Safety',
-    description:
-      'Trusted professional hand tools and workshop equipment for industrial, automotive and workshop use.',
-    image_url:
-      'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=80',
+    description: 'Professional hand tools and workshop equipment for industrial and automotive use.',
+    image_url: IMG_POOL.tools,
     items: [
-      { name: 'Spanners & Wrenches', desc: 'Taparia/Stanley ring, open-end and combination spanners.' },
-      { name: 'Pliers & Cutters', desc: 'Combination, nose, circlip pliers and wire cutters.' },
-      { name: 'Screwdrivers', desc: 'Insulated, flat, Philips and precision screwdriver sets.' },
-      { name: 'Socket Sets', desc: 'Complete ratchet and drive socket kits.' },
-      { name: 'Hammers & Mallets', desc: 'Ball pein, claw hammers and soft-face mallets.' },
-      { name: 'Tool Kits & Sets', desc: 'Heavy-duty mechanic and maintenance tool kits.' },
-      { name: 'Wheel Puller', desc: 'Workshop bearing and wheel pullers.' },
-      { name: 'Lifting Jack', desc: 'Hydraulic floor jacks and scissor lifts.' },
-      { name: 'Hydraulic Power Pack', desc: 'Industrial hydraulic power pack units.' },
-      { name: 'Work Benches', desc: 'Modular steel workshop benches and cabinets.' },
-      { name: 'Safety & PPE', desc: 'Helmets, gloves, safety shoes, reflective jackets and goggles.' },
+      { name: 'Spanners & Wrenches', desc: 'Ring, open-end and combination spanners.', img: IMG_POOL.tools },
+      { name: 'Pliers & Cutters', desc: 'Combination, nose, circlip pliers and wire cutters.', img: IMG_POOL.workshop },
+      { name: 'Screwdrivers', desc: 'Insulated, flat, Philips and precision screwdriver sets.', img: IMG_POOL.tools },
+      { name: 'Socket Sets', desc: 'Complete ratchet and drive socket kits.', img: IMG_POOL.fasteners },
+      { name: 'Hammers & Mallets', desc: 'Ball pein, claw hammers and soft-face mallets.', img: IMG_POOL.workshop },
+      { name: 'Tool Kits & Sets', desc: 'Heavy-duty mechanic and maintenance tool kits.', img: IMG_POOL.tools },
+      { name: 'Wheel Puller', desc: 'Workshop bearing and wheel pullers.', img: IMG_POOL.metal },
+      { name: 'Lifting Jack', desc: 'Hydraulic floor jacks and scissor lifts.', img: IMG_POOL.workshop },
+      { name: 'Hydraulic Power Pack', desc: 'Industrial hydraulic power pack units.', img: IMG_POOL.bolts },
+      { name: 'Work Benches', desc: 'Modular steel workshop benches and cabinets.', img: IMG_POOL.workshop },
+      { name: 'Safety & PPE', desc: 'Helmets, gloves, safety shoes and goggles.', img: IMG_POOL.protection },
     ],
   },
 ].map((c) => ({
   ...c,
-  items: c.items.map((it) => ({ ...it, slug: mkSlug(it.name) })),
+  items: c.items.map((it) => ({ ...it, slug: mkSlug(it.name), image_url: it.img })),
 }));
 
 export const BRANDS = [
-  'Aptiv / Delphi',
-  'Molex',
-  'MTA',
-  'Littelfuse',
-  'HELLA',
-  'TE Connectivity',
-  'Eaton Bussmann',
-  'Panasonic',
-  'Yazaki',
-  'UNO Minda',
-  'Sumitomo',
-  'Amphenol',
-  'Terminal Technology',
-  'Simco',
-  'ATM Automann',
-  'Mersen',
-  'Taparia',
-  'Stanley',
+  'Aptiv / Delphi', 'Molex', 'MTA', 'Littelfuse', 'HELLA', 'TE Connectivity',
+  'Eaton Bussmann', 'Panasonic', 'Yazaki', 'UNO Minda', 'Sumitomo', 'Amphenol',
+  'Terminal Technology', 'Simco', 'ATM Automann', 'Mersen', 'Taparia', 'Stanley',
 ];
 
 export const SEGMENTS = [
-  {
-    slug: 'automotive',
-    name: 'Automotive',
-    desc: 'ICE vehicle components, wiring harnesses, connectors, fuses and fasteners.',
-    image:
-      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    slug: 'electric-vehicles',
-    name: 'Electric Vehicles',
-    desc: '2W, 3W and 4W (EV | ICE) components, controllers, clusters, harnesses and seals.',
-    image:
-      'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    slug: 'battery-systems',
-    name: 'Battery Systems',
-    desc: 'Busbars, insulation sheets, BMS harnesses, enclosures and IP-rated cable glands.',
-    image:
-      'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    slug: 'home-appliances',
-    name: 'Home Appliances',
-    desc: 'Harnesses, power cords, switches, relays and protection sleeves for OEM appliances.',
-    image:
-      'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    slug: 'electrical-electronics',
-    name: 'Electrical & Electronics',
-    desc: 'Wires, connectors, fuses, terminals, heat shrink tubing and panel accessories.',
-    image:
-      'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
-  },
-  {
-    slug: 'industrial-applications',
-    name: 'Industrial Applications',
-    desc: 'Fasteners, switches, multicore cables, hand tools and workshop equipment.',
-    image:
-      'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&q=80',
-  },
+  { slug: 'automotive', name: 'Automotive', desc: 'ICE vehicle components, wiring harnesses, connectors, fuses and fasteners.', image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80' },
+  { slug: 'electric-vehicles', name: 'Electric Vehicles', desc: '2W, 3W and 4W (EV | ICE) components, controllers, clusters, harnesses and seals.', image: IMG_POOL.ev },
+  { slug: 'battery-systems', name: 'Battery Systems', desc: 'Busbars, insulation sheets, BMS harnesses, enclosures and IP-rated glands.', image: IMG_POOL.battery },
+  { slug: 'home-appliances', name: 'Home Appliances', desc: 'Harnesses, power cords, switches, relays and protection sleeves for OEM appliances.', image: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80' },
+  { slug: 'electrical-electronics', name: 'Electrical & Electronics', desc: 'Wires, connectors, fuses, terminals, heat shrink tubing and panel accessories.', image: IMG_POOL.connectors },
+  { slug: 'industrial-applications', name: 'Industrial Applications', desc: 'Fasteners, switches, multicore cables, hand tools and workshop equipment.', image: IMG_POOL.metal },
 ];
 
 export const BLOGS = [
   {
     slug: 'aluminium-vs-copper-busbars',
     title: 'Aluminium vs Copper Busbars: Choosing the Right Option for EV Battery Packs',
-    excerpt:
-      'Compare weight, electrical conductivity, cost and thermal performance when sourcing EV busbars.',
-    content:
-      'Selecting between aluminium and copper busbars depends on current density, pack weight targets, corrosion protection, and budget. Copper offers superior electrical conductivity and compact cross-sections, while aluminium delivers significant weight and cost savings for high-volume EV battery packs. At SJ Componentra, we supply both rigid and laminated flexible busbars tailored to your drawing.',
+    image: IMG_POOL.busbar,
+    readTime: '4 min read',
+    excerpt: 'Compare weight, electrical conductivity, cost and thermal performance when sourcing EV busbars.',
+    points: [
+      'Copper delivers ~1.6x higher electrical conductivity than aluminium, allowing compact cross-sections.',
+      'Aluminium reduces busbar weight by up to 50%, helping EV OEMs extend vehicle range.',
+      'Surface plating (tin, nickel, or silver) prevents galvanic corrosion at cell joints.',
+      'Laminated flexible busbars absorb vibration and thermal expansion inside 2W/3W/4W packs.',
+    ],
     published_at: '2026-12-10',
   },
   {
     slug: 'lv-vs-hv-wiring-harness',
     title: 'LV vs HV Wiring Harness in Electric Vehicles',
-    excerpt:
-      'Key insulation, shielding and connector differences between low-voltage and high-voltage EV harnesses.',
-    content:
-      'Electric vehicles rely on both Low-Voltage (LV) harnesses for lighting, infotainment, and sensors, and High-Voltage (HV) orange-sheathed harnesses for PDU, DC-DC converters, and traction motors. HV harnesses require braided shielding, IP-rated sealed connectors, and strict thermal endurance.',
+    image: IMG_POOL.harness,
+    readTime: '5 min read',
+    excerpt: 'Key insulation, shielding and connector differences between low-voltage and high-voltage EV harnesses.',
+    points: [
+      'LV harnesses (12V–48V) power lighting, dashboards, sensors, and auxiliary controls.',
+      'HV harnesses (60V–800V+) use bright orange XLPE/silicone insulation with EMI braided shielding.',
+      'HVIL (High-Voltage Interlock Loop) prevents accidental disconnection under live load.',
+      'Always specify IP67+ sealed connectors for underbody and battery pack routing.',
+    ],
     published_at: '2026-12-12',
   },
   {
     slug: 'automotive-fuses-guide',
     title: "A Buyer's Guide to Automotive Fuses: Micro, Mini, ATO/ATC & Maxi",
-    excerpt:
-      'How to match fuse size, current rating and voltage specs for OEM applications.',
-    content:
-      'Understanding fuse blade profiles—Micro, Mini, standard ATO/ATC, and high-current Maxi fuses—prevents assembly mismatches and overheating. Always verify amperage curve, operating voltage, and holder compatibility before issuing a PO.',
+    image: IMG_POOL.fuses,
+    readTime: '3 min read',
+    excerpt: 'How to match fuse size, current rating and voltage specs for OEM applications.',
+    points: [
+      'Micro & Mini fuses save PCB/fuse-box space in modern 2W/4W harnesses.',
+      'ATO/ATC blade fuses remain standard for 1A–40A automotive circuits.',
+      'Maxi fuses handle high-current loads (20A–100A+) such as main battery feeds.',
+      'Match fuse holder wire gauge to avoid heat build-up at continuous load.',
+    ],
     published_at: '2026-12-15',
   },
   {
     slug: 'cable-insulation-explained',
     title: 'Cable Insulation Explained: PTFE, ETFE, Silicone & XLPE',
-    excerpt:
-      'Selecting the right insulation material for high-temperature automotive and appliance environments.',
-    content:
-      'Cable longevity is defined by its insulation jacket. PTFE and ETFE excel in extreme heat and chemical resistance, Silicone stays flexible across wide temperature swings, and XLPE offers durable mechanical protection for EV and industrial power cables.',
+    image: IMG_POOL.wires,
+    readTime: '4 min read',
+    excerpt: 'Selecting the right insulation material for high-temperature automotive and appliance environments.',
+    points: [
+      'PTFE / ETFE: Extreme temperature & chemical resistance for sensors and tight bays.',
+      'Silicone Rubber: Ultra-flexible even at sub-zero temperatures.',
+      'XLPE (Cross-Linked Polyethylene): High mechanical toughness for EV HV power cables.',
+      'Verify compliance with UL, IEC, H05-K or IS 694 before finalizing BOM.',
+    ],
     published_at: '2026-12-18',
   },
   {
     slug: 'faster-quotation-guide',
     title: 'How to Share Your Drawing, Sample or Specification for a Faster Quotation',
-    excerpt:
-      'A quick checklist of technical details that helps you get accurate B2B pricing promptly.',
-    content:
-      'To speed up your RFQ response, include part drawings (PDF/STEP), material grade, surface finish, target quantity/MOQ, preferred brand or localized alternative, and delivery location. Clear inputs let our sourcing team return accurate quotes promptly.',
+    image: IMG_POOL.workshop,
+    readTime: '3 min read',
+    excerpt: 'A quick checklist of technical details that helps you get accurate B2B pricing promptly.',
+    points: [
+      'Share 2D PDF drawings or 3D STEP files with tolerances clearly marked.',
+      'Mention material grade, plating/finish, and preferred brand (or localized alternative).',
+      'Include estimated MOQ, batch schedule, and delivery location.',
+      'If no drawing exists, a clear sample photo with key dimensions speeds up sourcing.',
+    ],
     published_at: '2026-12-20',
   },
 ];
 
 export const DEFAULT_TEAM = [
-  {
-    name: 'Soniya Chaudhary',
-    role: 'Sourcing Department',
-    bio: 'Leads strategic vendor development, drawing-based sourcing and supplier partnerships across automotive and EV domains.',
-    photo_url:
-      'https://ui-avatars.com/api/?name=Soniya+Chaudhary&background=141619&color=D9A520&size=256',
-  },
-  {
-    name: 'Ruchi Chauhan',
-    role: 'Sales & Marketing Department',
-    bio: 'Drives OEM relationships, client quotations and B2B growth across six industrial sectors.',
-    photo_url:
-      'https://ui-avatars.com/api/?name=Ruchi+Chauhan&background=141619&color=D9A520&size=256',
-  },
-  {
-    name: 'Arjoo Chaudhary',
-    role: 'HR & Admin Department',
-    bio: 'Oversees team culture, women-led operations and smooth administrative coordination from our Noida office.',
-    photo_url:
-      'https://ui-avatars.com/api/?name=Arjoo+Chaudhary&background=141619&color=D9A520&size=256',
-  },
+  { name: 'Soniya Chaudhary', role: 'Sourcing Department', bio: 'Leads strategic vendor development, drawing-based sourcing and supplier partnerships across automotive and EV domains.', photo_url: 'https://ui-avatars.com/api/?name=Soniya+Chaudhary&background=141619&color=D9A520&size=256' },
+  { name: 'Ruchi Chauhan', role: 'Sales & Marketing Department', bio: 'Drives OEM relationships, client quotations and B2B growth across six industrial sectors.', photo_url: 'https://ui-avatars.com/api/?name=Ruchi+Chauhan&background=141619&color=D9A520&size=256' },
+  { name: 'Arjoo Chaudhary', role: 'HR & Admin Department', bio: 'Oversees team culture, women-led operations and smooth administrative coordination from our Noida office.', photo_url: 'https://ui-avatars.com/api/?name=Arjoo+Chaudhary&background=141619&color=D9A520&size=256' },
 ];
 
 export const PROCESS_STAGES = [
-  {
-    stage: '01',
-    title: 'Quotation',
-    subtitle: 'Steps 1–5',
-    steps: [
-      'Customer sends RFQ to SJ Componentra',
-      'SJ obtains supplier quote',
-      'SJ sends quote to customer',
-      'Price finalization',
-    ],
-  },
-  {
-    stage: '02',
-    title: 'Ordering',
-    subtitle: 'Steps 6–7',
-    steps: ['Customer issues PO to SJ', 'SJ issues PO to supplier'],
-  },
-  {
-    stage: '03',
-    title: 'Supply',
-    subtitle: 'Steps 8–10',
-    steps: [
-      'Supplier dispatches material to SJ',
-      'Material received at SJ',
-      'SJ dispatches to customer',
-    ],
-  },
-  {
-    stage: '04',
-    title: 'Payment',
-    subtitle: 'Steps 11–13',
-    steps: [
-      'SJ raises invoice to customer',
-      'Customer pays SJ',
-      'SJ pays supplier',
-    ],
-  },
+  { stage: '01', title: 'Quotation', subtitle: 'Steps 1–5', steps: ['Customer sends RFQ to SJ', 'SJ obtains supplier quote', 'SJ sends quote to customer', 'Price finalization'] },
+  { stage: '02', title: 'Ordering', subtitle: 'Steps 6–7', steps: ['Customer issues PO to SJ', 'SJ issues PO to supplier'] },
+  { stage: '03', title: 'Supply', subtitle: 'Steps 8–10', steps: ['Supplier dispatches to SJ', 'Material received at SJ', 'SJ dispatches to customer'] },
+  { stage: '04', title: 'Payment', subtitle: 'Steps 11–13', steps: ['SJ raises invoice', 'Customer pays SJ', 'SJ pays supplier'] },
 ];

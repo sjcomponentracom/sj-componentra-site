@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ShieldCheck, Download } from 'lucide-react';
 import { DEFAULT_COMPANY, CATEGORIES } from '../data/catalog';
+import SJLogo from './SJLogo';
 
 export default function Footer() {
   return (
@@ -16,7 +17,8 @@ export default function Footer() {
           <div className="flex flex-wrap gap-3">
             <a
               href="/company-profile.pdf"
-              download
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-2 bg-white text-charcoal font-semibold text-sm px-5 py-3 rounded-md hover:bg-gray-100 transition"
             >
               <Download className="w-4 h-4" /> Company Profile (PDF)
@@ -33,18 +35,22 @@ export default function Footer() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
-          <div className="font-extrabold text-xl text-white">
-            SJ <span className="text-gold">Componentra</span>
+          <div className="flex items-center gap-2.5 mb-3">
+            <div className="w-9 h-9 rounded-lg bg-charcoal-light border border-gold/40 flex items-center justify-center">
+              <SJLogo className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="font-extrabold text-lg text-white leading-tight">
+                SJ <span className="text-gold">Componentra</span>
+              </div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-400">Private Limited</p>
+            </div>
           </div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-400 mb-3">
-            Private Limited
-          </p>
           <p className="text-sm leading-relaxed text-gray-400">
             Your trusted B2B sourcing and supply partner for OEMs and industries across automotive, EV &amp; battery, home appliance, electrical and industrial sectors.
           </p>
           <div className="mt-4 flex items-center gap-2 text-xs text-gold font-medium">
-            <ShieldCheck className="w-4 h-4" />
-            GSTIN: {DEFAULT_COMPANY.gstin}
+            <ShieldCheck className="w-4 h-4" /> GSTIN: {DEFAULT_COMPANY.gstin}
           </div>
         </div>
 
@@ -65,11 +71,7 @@ export default function Footer() {
           <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">Key Categories</h4>
           <ul className="space-y-2.5 text-sm">
             {CATEGORIES.slice(0, 7).map((cat) => (
-              <li key={cat.slug}>
-                <Link to={`/products/${cat.slug}`} className="hover:text-gold transition">
-                  {cat.name}
-                </Link>
-              </li>
+              <li key={cat.slug}><Link to={`/products/${cat.slug}`} className="hover:text-gold transition">{cat.name}</Link></li>
             ))}
           </ul>
         </div>
@@ -77,22 +79,9 @@ export default function Footer() {
         <div>
           <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">Noida Office</h4>
           <ul className="space-y-3 text-sm text-gray-400">
-            <li className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-gold mt-0.5 shrink-0" />
-              <span>{DEFAULT_COMPANY.address}</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Phone className="w-4 h-4 text-gold shrink-0" />
-              <a href={`tel:${DEFAULT_COMPANY.phone.replace(/\s+/g, '')}`} className="hover:text-gold">
-                {DEFAULT_COMPANY.phone}
-              </a>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-gold shrink-0" />
-              <a href={`mailto:${DEFAULT_COMPANY.email}`} className="hover:text-gold">
-                {DEFAULT_COMPANY.email}
-              </a>
-            </li>
+            <li className="flex items-start gap-2.5"><MapPin className="w-4 h-4 text-gold mt-0.5 shrink-0" /><span>{DEFAULT_COMPANY.address}</span></li>
+            <li className="flex items-center gap-2.5"><Phone className="w-4 h-4 text-gold shrink-0" /><a href={`tel:${DEFAULT_COMPANY.phone.replace(/\s+/g, '')}`} className="hover:text-gold">{DEFAULT_COMPANY.phone}</a></li>
+            <li className="flex items-center gap-2.5"><Mail className="w-4 h-4 text-gold shrink-0" /><a href={`mailto:${DEFAULT_COMPANY.email}`} className="hover:text-gold">{DEFAULT_COMPANY.email}</a></li>
           </ul>
         </div>
       </div>

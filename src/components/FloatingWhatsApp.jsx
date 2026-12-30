@@ -4,9 +4,7 @@ import { DEFAULT_COMPANY } from '../data/catalog';
 export default function FloatingWhatsApp() {
   return (
     <a
-      href={`https://wa.me/${DEFAULT_COMPANY.whatsapp}?text=${encodeURIComponent(
-        'Hello SJ Componentra, I would like to enquire about industrial components.'
-      )}`}
+      href={`https://wa.me/${DEFAULT_COMPANY.whatsapp}?text=${encodeURIComponent('Hello SJ Componentra, I would like to enquire about industrial components.')}`}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
