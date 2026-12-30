@@ -1,0 +1,61 @@
+import { PROCESS_STAGES } from '../data/catalog';
+
+const SERVICES = [
+  'Customer-specific raw material and component sourcing',
+  'Supply based on drawings, specifications and samples',
+  'Order-based procurement and supply',
+  'Just-in-time (JIT) sourcing support, where feasible',
+  'Handling of customer-supplied materials, where applicable',
+  'Specialized, application-specific component sourcing',
+  'Customized wire harness, cable and component sourcing',
+  'Prototype, development and production supply support',
+  'Flexible sourcing solutions built around customer requirements',
+];
+
+export default function Services() {
+  return (
+    <div>
+      <section className="bg-charcoal text-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <p className="text-gold text-xs font-bold uppercase tracking-widest mb-2">SERVICES</p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold">
+            Sourcing &amp; Supply Solutions Built Around You
+          </h1>
+        </div>
+      </section>
+
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {SERVICES.map((s, idx) => (
+            <div key={s} className="border-t-2 border-gold pt-4">
+              <span className="text-xs font-bold text-gold">0{idx + 1}</span>
+              <p className="text-sm font-medium text-charcoal mt-1">{s}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-16 bg-surface border-t border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <p className="text-gold text-xs font-bold uppercase tracking-widest mb-2">HOW WE WORK</p>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-charcoal mb-10">
+            13-Step Transparent Supply Flow
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PROCESS_STAGES.map((st) => (
+              <div key={st.stage} className="bg-white border border-gray-200 rounded-lg p-6">
+                <span className="text-xs font-bold text-gold uppercase">{st.stage} · {st.subtitle}</span>
+                <h3 className="text-lg font-bold text-charcoal mt-1 mb-3">{st.title}</h3>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  {st.steps.map((step) => (
+                    <li key={step}>• {step}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
