@@ -1,4 +1,5 @@
-import { SEGMENTS, BRANDS } from '../data/catalog';
+import { SEGMENTS } from '../data/catalog';
+import BrandMarquee from '../components/BrandMarquee';
 
 export default function Segments() {
   return (
@@ -29,16 +30,10 @@ export default function Segments() {
       </section>
 
       <section className="py-14 bg-surface border-t border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <h2 className="text-xl font-extrabold text-charcoal mb-4">Distribution Brands</h2>
-          <div className="flex flex-wrap gap-2.5">
-            {BRANDS.map((b) => (
-              <span key={b} className="px-4 py-2 text-sm bg-white border border-gray-200 rounded-md">
-                {b}
-              </span>
-            ))}
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-4">
+          <h2 className="text-xl font-extrabold text-charcoal">Distribution Brands</h2>
         </div>
+        <BrandMarquee />
       </section>
     </div>
   );

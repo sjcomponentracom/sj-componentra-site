@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, MapPin, ShieldCheck, Download } from 'lucide-react';
 import { DEFAULT_COMPANY, CATEGORIES } from '../data/catalog';
 
 export default function Footer() {
@@ -13,20 +13,32 @@ export default function Footer() {
             </p>
             <h3 className="text-2xl font-bold mt-1">From Drawing to Delivery, Experience Reliability</h3>
           </div>
-          <Link
-            to="/contact"
-            className="bg-charcoal text-white font-semibold text-sm px-6 py-3 rounded-md hover:bg-charcoal-light active:scale-[0.98] transition shrink-0"
-          >
-            Contact Us
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="/company-profile.pdf"
+              download
+              className="inline-flex items-center gap-2 bg-white text-charcoal font-semibold text-sm px-5 py-3 rounded-md hover:bg-gray-100 transition"
+            >
+              <Download className="w-4 h-4" /> Company Profile (PDF)
+            </a>
+            <Link
+              to="/contact"
+              className="bg-charcoal text-white font-semibold text-sm px-6 py-3 rounded-md hover:bg-charcoal-light active:scale-[0.98] transition shrink-0"
+            >
+              Contact Us
+            </Link>
+          </div>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
-          <div className="font-extrabold text-xl text-white mb-3">
+          <div className="font-extrabold text-xl text-white">
             SJ <span className="text-gold">Componentra</span>
           </div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-400 mb-3">
+            Private Limited
+          </p>
           <p className="text-sm leading-relaxed text-gray-400">
             Your trusted B2B sourcing and supply partner for OEMs and industries across automotive, EV &amp; battery, home appliance, electrical and industrial sectors.
           </p>

@@ -13,18 +13,41 @@ body {
   overflow-x: hidden;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Smooth infinite marquee for brands */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
-::-webkit-scrollbar-track {
-  background: #F1F2F4;
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
 }
-::-webkit-scrollbar-thumb {
-  background: #C4C7CE;
-  border-radius: 4px;
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #D9A520;
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(217, 165, 32, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px rgba(217, 165, 32, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(217, 165, 32, 0);
+  }
+}
+
+.hotspot-pulse {
+  animation: pulse-ring 2s infinite;
 }

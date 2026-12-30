@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
-import { LogOut, Plus, Trash2, Package, Users, FileText, Inbox } from 'lucide-react';
+import { LogOut, Plus, Trash2, Package, Inbox, FileDown } from 'lucide-react';
 import { CATEGORIES } from '../data/catalog';
 
 export default function Admin() {
@@ -10,10 +10,11 @@ export default function Admin() {
   const [tab, setTab] = useState('products');
   const [products, setProducts] = useState([]);
   const [rfqs, setRfqs] = useState([]);
+  const [profilePdf, setProfilePdf] = useState('');
+  const [lineCardPdf, setLineCardPdf] = useState('');
   const [newProd, setNewProd] = useState({
     name: '',
     category_slug: CATEGORIES[0].slug,
-    slug: '',
     short_description: '',
     image_url: '',
   });
@@ -22,23 +23,28 @@ export default function Admin() {
   useEffect(() => {
     if (!isSupabaseConfigured) return;
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
+    const { data: listener } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => listener.subscription.unsubscribe();
   }, []);
 
   useEffect(() => {
-    if (session && isSupabaseConfigured) {
-      loadData();
-    }
+    if (session && isSupabaseConfigured) loadData();
   }, [session]);
 
   const loadData = async () => {
-    const [pRes, rRes] = await Promise.all([
+    const [pRes, rRes, sRes] = await Promise.all([
       supabase.from('products').select('*').order('created_at', { ascending: false }),
       supabase.from('rfq_inquiries').select('*').order('created_at', { ascending: false }),
+      supabase.from('site_settings').select('*'),
     ]);
     if (pRes.data) setProducts(pRes.data);
     if (rRes.data) setRfqs(rRes.data);
+    if (sRes.data) {
+      const p = sRes.data.find((x) => x.key === 'profile_pdf_url');
+      const l = sRes.data.find((x) => x.key === 'line_card_pdf_url');
+      if (p) setProfilePdf(p.value);
+      if (l) setLineCardPdf(l.value);
+    }
   };
 
   const handleLogin = async (e) => {
@@ -50,12 +56,12 @@ export default function Admin() {
 
   const addProduct = async (e) => {
     e.preventDefault();
-    const slug = newProd.slug || newProd.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const slug = newProd.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-4);
     const { error } = await supabase.from('products').insert([{ ...newProd, slug }]);
     if (error) setMsg(error.message);
     else {
-      setNewProd({ name: '', category_slug: CATEGORIES[0].slug, slug: '', short_description: '', image_url: '' });
-      setMsg('Product added.');
+      setNewProd({ name: '', category_slug: CATEGORIES[0].slug, short_description: '', image_url: '' });
+      setMsg('Product added successfully.');
       loadData();
     }
   };
@@ -63,7 +69,7 @@ export default function Admin() {
   const updateProductImage = async (id, url) => {
     const { error } = await supabase.from('products').update({ image_url: url }).eq('id', id);
     if (!error) {
-      setMsg('Image updated.');
+      setMsg('Image URL updated.');
       loadData();
     }
   };
@@ -74,12 +80,21 @@ export default function Admin() {
     loadData();
   };
 
+  const savePdfs = async (e) => {
+    e.preventDefault();
+    await supabase.from('site_settings').upsert([
+      { key: 'profile_pdf_url', value: profilePdf },
+      { key: 'line_card_pdf_url', value: lineCardPdf },
+    ]);
+    setMsg('PDF URLs saved.');
+  };
+
   if (!isSupabaseConfigured) {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center">
         <h1 className="text-2xl font-bold text-charcoal mb-3">Supabase Not Configured</h1>
         <p className="text-sm text-gray-600">
-          Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in your environment variables to enable the Admin Panel.
+          Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in Cloudflare Pages environment variables.
         </p>
       </div>
     );
@@ -132,6 +147,7 @@ export default function Admin() {
         {[
           ['products', 'Products', Package],
           ['rfqs', 'RFQ Inquiries', Inbox],
+          ['pdfs', 'PDF Downloads', FileDown],
         ].map(([key, label, Icon]) => (
           <button
             key={key}
@@ -173,10 +189,17 @@ export default function Admin() {
             </select>
             <input
               type="text"
+              placeholder="Short Description"
+              value={newProd.short_description}
+              onChange={(e) => setNewProd({ ...newProd, short_description: e.target.value })}
+              className="border border-gray-300 rounded px-3 py-2 text-sm"
+            />
+            <input
+              type="text"
               placeholder="Image URL"
               value={newProd.image_url}
               onChange={(e) => setNewProd({ ...newProd, image_url: e.target.value })}
-              className="border border-gray-300 rounded px-3 py-2 text-sm md:col-span-2"
+              className="border border-gray-300 rounded px-3 py-2 text-sm"
             />
             <button type="submit" className="bg-gold text-charcoal font-semibold py-2 px-5 rounded text-sm w-fit">
               Save Product
@@ -227,6 +250,29 @@ export default function Admin() {
             ))
           )}
         </div>
+      )}
+
+      {tab === 'pdfs' && (
+        <form onSubmit={savePdfs} className="bg-white border border-gray-200 rounded-lg p-6 space-y-4 max-w-xl">
+          <h2 className="font-bold text-charcoal">PDF Download Links</h2>
+          <input
+            type="text"
+            placeholder="Company Profile PDF URL"
+            value={profilePdf}
+            onChange={(e) => setProfilePdf(e.target.value)}
+            className="w-full border border-gray-300 rounded px-3 py-2 text-sm"
+          />
+          <input
+            type="text"
+            placeholder="Line Card PDF URL"
+            value={lineCardPdf}
+            onChange={(e) => setLineCardPdf(e.target.value)}
+            className="w-full border border-gray-300 rounded px-3 py-2 text-sm"
+          />
+          <button type="submit" className="bg-gold text-charcoal font-semibold px-5 py-2 rounded text-sm">
+            Save PDF Links
+          </button>
+        </form>
       )}
     </div>
   );

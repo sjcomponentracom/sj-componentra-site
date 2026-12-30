@@ -10,17 +10,14 @@ export const DEFAULT_COMPANY = {
   mapsUrl: 'https://share.google/o5Wgq8hyk40f5rXGy',
   mapsEmbed:
     'https://www.google.com/maps?q=Barola,+Sector+49,+Noida,+Uttar+Pradesh+201304&output=embed',
-  profilePdfUrl: '',
-  lineCardPdfUrl: '',
-  linkedin: '#',
-  facebook: '#',
-  instagram: '#',
-  youtube: '#',
 };
+
+const mkSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 export const CATEGORIES = [
   {
     slug: 'fasteners-hardware',
+    number: '01',
     name: 'Fasteners & Hardware',
     domain: 'Mechanical & Hardware',
     description:
@@ -28,22 +25,23 @@ export const CATEGORIES = [
     image_url:
       'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=80',
     items: [
-      'Screws',
-      'Bolts',
-      'Nuts',
-      'Washers',
-      'Rivets & Anchors',
-      'Clips, Pins & Hooks',
-      'Spacers & Standoffs',
-      'Studs & Bushings',
-      'Weld Screws & Nuts',
-      'Machine Screws',
-      'Socket Allen Screws',
-      'Self-Clinching Fasteners',
+      { name: 'Screws', desc: 'Standard & custom industrial screws in steel, SS and brass finishes.' },
+      { name: 'Rivets & Anchors', desc: 'Blind rivets, hollow rivets and expansion anchors.' },
+      { name: 'Bolts', desc: 'Hex, flange, carriage and high-tensile bolts.' },
+      { name: 'Clips, Pins & Hooks', desc: 'Retaining clips, dowel pins and spring hooks.' },
+      { name: 'Spacers & Standoffs', desc: 'Threaded and unthreaded metal/nylon standoffs.' },
+      { name: 'Studs & Bushings', desc: 'Welding studs and precision bushings.' },
+      { name: 'Washers', desc: 'Flat, spring, lock and sealing washers.' },
+      { name: 'Weld Screws & Nuts', desc: 'Projection weld screws and weld nuts for sheet metal.' },
+      { name: 'Nuts', desc: 'Hex, nyloc, flange, cage and T-nuts.' },
+      { name: 'Machine Screws', desc: 'Pan, CSK, truss and slotted machine screws.' },
+      { name: 'Socket Allen Screws', desc: 'Socket head cap, button and grub screws.' },
+      { name: 'Self-Clinching Fasteners', desc: 'PEM-type studs, nuts and standoffs for enclosures.' },
     ],
   },
   {
     slug: 'rubber-plastic-sheet-metal',
+    number: '02',
     name: 'Rubber, Plastic & Sheet Metal',
     domain: 'Mechanical & Hardware',
     description:
@@ -51,14 +49,15 @@ export const CATEGORIES = [
     image_url:
       'https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&q=80',
     items: [
-      'Rubber Components (Grommets, Bushes, Boots)',
-      'Plastic Moulded Parts',
-      'PVC & Silicone Tubing & Profiles',
-      'Sheet Metal Washers, Springs & Fabricated Parts',
+      { name: 'Rubber Components', desc: 'Grommets, bushes, boots, vibration dampers and seals.' },
+      { name: 'Plastic Components', desc: 'Custom injection-moulded housings, brackets and clips.' },
+      { name: 'PVC & Silicone Components', desc: 'Tubing, extruded profiles and high-temp sleeves.' },
+      { name: 'Sheet Metal Components', desc: 'Washers, springs, stampings and fabricated brackets.' },
     ],
   },
   {
     slug: 'ev-components',
+    number: '03',
     name: 'EV Components (2W, 3W & 4W)',
     domain: 'EV & Battery',
     description:
@@ -66,18 +65,19 @@ export const CATEGORIES = [
     image_url:
       'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80',
     items: [
-      'CAN & Non-CAN Instrument Clusters',
-      'Digital Speedometers & Controllers',
-      'Chargers & DC-DC Converters',
-      'Hub Motors & Mid-Drive Motors',
-      'GPS Trackers, Throttles & Lighting',
-      'LV & HV Wire Harnesses',
-      'Standard & Custom Battery Enclosures',
-      'Tyres, Shock Absorbers, Disc Pads, Mirrors & Seals',
+      { name: 'Instrument Clusters & Speedometers', desc: 'CAN and non-CAN digital instrument clusters.' },
+      { name: 'Controllers & Chargers', desc: 'BLDC/PMSM motor controllers and smart EV chargers.' },
+      { name: 'DC-DC Converters', desc: 'Isolated and non-isolated DC-DC converters for EV packs.' },
+      { name: 'Hub & Mid-Drive Motors', desc: 'High-efficiency electric motors for 2W & 3W.' },
+      { name: 'GPS Trackers, Throttles & Lighting', desc: 'Telematics, hall throttles and LED lighting.' },
+      { name: 'LV & HV Wire Harnesses', desc: 'Complete vehicle low-voltage and high-voltage harnesses.' },
+      { name: 'Battery Enclosures', desc: 'Standard and custom metal/aluminium battery casings.' },
+      { name: 'Vehicle Parts & Accessories', desc: 'Tyres, shock absorbers, disc pads, mirrors, switches and gaskets.' },
     ],
   },
   {
     slug: 'ev-battery-components',
+    number: '04',
     name: 'EV Battery Components',
     domain: 'EV & Battery',
     description:
@@ -85,17 +85,17 @@ export const CATEGORIES = [
     image_url:
       'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80',
     items: [
-      'Thermal Insulation Sheets & Heat Shields',
-      'Polycarbonate Cell Insulators',
-      'BMS, Voltage & Temp Sensing Harnesses',
-      'Standard & Custom Battery Enclosures',
-      'Aluminium, Copper & Flexible Busbars',
-      'Contactors, Charging Sockets & Relays',
-      'IP-Rated Cable Glands, Studs & Gaskets',
+      { name: 'Insulation & Protection', desc: 'Thermal insulation sheets, battery heat shields and polycarbonate cell insulators.' },
+      { name: 'Battery Wiring Harnesses', desc: 'Cell monitoring, voltage sensing, temperature sensor, BMS and HV harnesses.' },
+      { name: 'Enclosures & Casings', desc: 'Standard and custom EV battery enclosures and casings.' },
+      { name: 'Busbars', desc: 'Aluminium, copper and laminated flexible busbars.' },
+      { name: 'Electrical Components', desc: 'Connectors, contactors, charging sockets, sensors, relays and fuses.' },
+      { name: 'Mounting & Sealing', desc: 'Studs, IP-rated cable glands, sealing solutions, gaskets, clips and bolts.' },
     ],
   },
   {
     slug: 'ev-busbar-solutions',
+    number: '05',
     name: 'EV Busbar Solutions',
     domain: 'EV & Battery',
     description:
@@ -103,30 +103,32 @@ export const CATEGORIES = [
     image_url:
       'https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=900&q=80',
     items: [
-      'Aluminium Busbar',
-      'Copper Busbar',
-      'Flexible Busbar (Laminated/Braided)',
-      'Cable Busbar with Lugs',
-      'NMC Cell Busbar',
-      'Aluminium & Copper Heat Sinks',
+      { name: 'Aluminium Busbar', desc: 'Lightweight with application-specific surface treatment.' },
+      { name: 'Copper Busbar', desc: 'High electrical conductivity with plating as required.' },
+      { name: 'Flexible Busbar', desc: 'Laminated or braided copper for vibration-safe connections.' },
+      { name: 'Cable Busbar', desc: 'Flexible cable-based connections with crimped lugs.' },
+      { name: 'NMC Cell Busbar', desc: 'Rigid precision busbars for cell-to-cell connection.' },
+      { name: 'Heat Sink Solutions', desc: 'Aluminium and copper heat sinks for power electronics cooling.' },
     ],
   },
   {
     slug: 'wires-cables',
+    number: '06',
     name: 'Wires & Cables',
     domain: 'Wires, Connectors & Electrical',
     description:
-      'Automotive, EV HV, multicore, shielded and appliance wires meeting UL, IEC & IS 694 standards.',
+      'Automotive, EV HV, multicore, shielded and appliance wires meeting UL, H05-K, H05-7-K, IEC & IS 694 standards.',
     image_url:
       'https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=900&q=80',
     items: [
-      'Automotive & Multicore Cables',
-      'Shielded & EV HV Cables',
-      'Appliance Wires (PTFE, ETFE, Silicone, XLPE)',
+      { name: 'Automotive & Multicore Cables', desc: 'Primary automotive wires and multicore assemblies.' },
+      { name: 'Shielded & EV HV Cables', desc: 'Orange high-voltage shielded EV cables.' },
+      { name: 'Appliance & High-Temp Wires', desc: 'PTFE, ETFE, silicone and XLPE insulated wires.' },
     ],
   },
   {
     slug: 'terminals-connectors-seals',
+    number: '07',
     name: 'Terminals, Connectors & Seals',
     domain: 'Wires, Connectors & Electrical',
     description:
@@ -134,14 +136,15 @@ export const CATEGORIES = [
     image_url:
       'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
     items: [
-      'Automotive Connectors & Housings',
-      'Crimp Terminals & Ring Lugs',
-      'Wire Seals & Cavity Plugs',
-      'EV Charging Connectors, Plugs & Sockets',
+      { name: 'Automotive Connectors & Housings', desc: 'Sealed and unsealed multi-pin connector housings.' },
+      { name: 'Terminals & Ring Lugs', desc: 'Crimp terminals, blade terminals and copper lugs.' },
+      { name: 'Wire Seals & Cavity Plugs', desc: 'Waterproof silicone seals for automotive harnesses.' },
+      { name: 'EV Charging Connectors & Sockets', desc: 'AC/DC EV charging plugs, guns, male/female sockets.' },
     ],
   },
   {
     slug: 'fuse-boxes-fuses-relays',
+    number: '08',
     name: 'Fuse Boxes, Fuses & Relays',
     domain: 'Wires, Connectors & Electrical',
     description:
@@ -149,29 +152,31 @@ export const CATEGORIES = [
     image_url:
       'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=80',
     items: [
-      'Micro, Mini, ATO/ATC & Maxi Fuses',
-      'Automotive Fuse Boxes & Inline Holders',
-      'Automotive Relays & Flashers',
+      { name: 'Automotive Fuses', desc: 'Micro, mini, ATO/ATC and maxi blade fuses.' },
+      { name: 'Fuse Boxes & Holders', desc: 'Automotive fuse boxes, inline and mini fuse holders.' },
+      { name: 'Relays & Flashers', desc: 'Automotive relays, micro relays and LED flashers.' },
     ],
   },
   {
     slug: 'switches-indicators',
+    number: '08B',
     name: 'Switches & Indicators',
     domain: 'Wires, Connectors & Electrical',
     description:
-      'Electrical switching components, push buttons, indicator lamps, and safety stops engineered for automotive, appliance, and industrial applications.',
+      'Electrical switching components for automotive, appliance and industrial applications.',
     image_url:
       'https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=900&q=80',
     items: [
-      'Micro Switches',
-      'Rocker Switches',
-      'Push Buttons',
-      'Indicator Lamps',
-      'Emergency Stop Switches',
+      { name: 'Micro Switches', desc: 'Snap-action micro switches for compact assemblies.' },
+      { name: 'Rocker Switches', desc: 'Illuminated and non-illuminated panel rocker switches.' },
+      { name: 'Push Buttons', desc: 'Metal and plastic momentary/latching push buttons.' },
+      { name: 'Indicator Lamps', desc: 'LED panel indicator lamps in multiple voltages.' },
+      { name: 'Emergency Stop Switches', desc: 'Mushroom-head twist-release E-stop safety switches.' },
     ],
   },
   {
     slug: 'electrical-protection-plastics',
+    number: '09',
     name: 'Electrical Protection & Plastics',
     domain: 'Wires, Connectors & Electrical',
     description:
@@ -179,16 +184,16 @@ export const CATEGORIES = [
     image_url:
       'https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=900&q=80',
     items: [
-      'Busbar Protection Sleeves',
-      'Heat Shrink & Dual-Wall Tubing',
-      'Braided, Fibreglass & Silicone Sleeving',
-      'Spiral Wraps & Corrugated Conduits',
-      'Cable Ties & Panel Accessories',
-      'Hexagonal, Nylon & Threaded Spacers',
+      { name: 'Busbar Protection', desc: 'Heat-shrinkable and dipped busbar sleeves.' },
+      { name: 'Electrical & Panel Accessories', desc: 'Cable, panel and hardware accessories; cable ties.' },
+      { name: 'Heat Shrink & Insulation', desc: 'Heat shrink tubing, dual-wall tubing and insulation tapes.' },
+      { name: 'Spacers & Custom Components', desc: 'Hexagonal, nylon and threaded spacers; nylon screws; power distributor studs.' },
+      { name: 'Cable Protection', desc: 'Braided, fibreglass and silicone fibreglass sleeving; spiral wraps; corrugated conduits.' },
     ],
   },
   {
     slug: 'wire-harness-power-cords',
+    number: '10',
     name: 'Wire Harness & Power Cords',
     domain: 'Wires, Connectors & Electrical',
     description:
@@ -196,32 +201,38 @@ export const CATEGORIES = [
     image_url:
       'https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=900&q=80',
     items: [
-      'EV Vehicle & Battery Harness (LV/HV)',
-      'Automobile Harness (Engine, ECU, ABS, Hybrid)',
-      'Home Appliance Harness & Power Cords (IN/US/EU Plugs)',
+      { name: 'EV Vehicle Harness', desc: 'LV (floor, dash, lighting) and HV (PDU, DC-DC). Battery: main, busbar, power-out and auxiliary.' },
+      { name: 'Automobile Harness', desc: 'LV (engine, ECU, chassis, door, ABS) and HV (hybrid system) battery cable harnesses.' },
+      { name: 'Home Appliance Harness & Power Cords', desc: 'For refrigerators, ACs, washing machines, microwaves, ROs. Power, USB, HDMI/VGA cords (IN/US/EU plugs).' },
     ],
   },
   {
     slug: 'branded-hand-tools',
-    name: 'Hand Tools & Workshop Equipment',
+    number: '11',
+    name: 'Taparia, Stanley & Workshop Equipment',
     domain: 'Tools & Safety',
     description:
-      'Taparia, Stanley and professional workshop equipment for industrial, automotive and workshop use.',
+      'Trusted professional hand tools and workshop equipment for industrial, automotive and workshop use.',
     image_url:
       'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=900&q=80',
     items: [
-      'Spanners & Wrenches',
-      'Pliers & Cutters',
-      'Screwdrivers',
-      'Socket Sets',
-      'Hammers & Mallets',
-      'Tool Kits & Sets',
-      'Wheel Puller & Lifting Jack',
-      'Hydraulic Power Pack & Work Benches',
-      'Safety & PPE Gear',
+      { name: 'Spanners & Wrenches', desc: 'Taparia/Stanley ring, open-end and combination spanners.' },
+      { name: 'Pliers & Cutters', desc: 'Combination, nose, circlip pliers and wire cutters.' },
+      { name: 'Screwdrivers', desc: 'Insulated, flat, Philips and precision screwdriver sets.' },
+      { name: 'Socket Sets', desc: 'Complete ratchet and drive socket kits.' },
+      { name: 'Hammers & Mallets', desc: 'Ball pein, claw hammers and soft-face mallets.' },
+      { name: 'Tool Kits & Sets', desc: 'Heavy-duty mechanic and maintenance tool kits.' },
+      { name: 'Wheel Puller', desc: 'Workshop bearing and wheel pullers.' },
+      { name: 'Lifting Jack', desc: 'Hydraulic floor jacks and scissor lifts.' },
+      { name: 'Hydraulic Power Pack', desc: 'Industrial hydraulic power pack units.' },
+      { name: 'Work Benches', desc: 'Modular steel workshop benches and cabinets.' },
+      { name: 'Safety & PPE', desc: 'Helmets, gloves, safety shoes, reflective jackets and goggles.' },
     ],
   },
-];
+].map((c) => ({
+  ...c,
+  items: c.items.map((it) => ({ ...it, slug: mkSlug(it.name) })),
+}));
 
 export const BRANDS = [
   'Aptiv / Delphi',
@@ -239,6 +250,7 @@ export const BRANDS = [
   'Terminal Technology',
   'Simco',
   'ATM Automann',
+  'Mersen',
   'Taparia',
   'Stanley',
 ];

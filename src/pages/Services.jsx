@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { PROCESS_STAGES } from '../data/catalog';
 
 const SERVICES = [
@@ -16,11 +17,20 @@ export default function Services() {
   return (
     <div>
       <section className="bg-charcoal text-white py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <p className="text-gold text-xs font-bold uppercase tracking-widest mb-2">SERVICES</p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold">
-            Sourcing &amp; Supply Solutions Built Around You
-          </h1>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <p className="text-gold text-xs font-bold uppercase tracking-widest mb-2">SERVICES &amp; LINE CARD</p>
+            <h1 className="text-3xl sm:text-4xl font-extrabold">
+              Sourcing &amp; Supply Solutions Built Around You
+            </h1>
+          </div>
+          <a
+            href="/line-card.pdf"
+            download
+            className="inline-flex items-center gap-2 bg-gold text-charcoal font-semibold text-sm px-5 py-3 rounded-md hover:bg-gold-hover transition shrink-0"
+          >
+            <Download className="w-4 h-4" /> Download Line Card (PDF)
+          </a>
         </div>
       </section>
 

@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Zap,
   FileText,
@@ -8,8 +9,11 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
+  Download,
 } from 'lucide-react';
-import { CATEGORIES, BRANDS, SEGMENTS, PROCESS_STAGES, BLOGS } from '../data/catalog';
+import { CATEGORIES, SEGMENTS, PROCESS_STAGES, BLOGS } from '../data/catalog';
+import InteractiveEVModel from '../components/InteractiveEVModel';
+import BrandMarquee from '../components/BrandMarquee';
 
 const SLIDES = [
   {
@@ -58,17 +62,38 @@ const WHY_CARDS = [
 export default function Home() {
   const [slide, setSlide] = useState(0);
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlide((s) => (s + 1) % SLIDES.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div>
       {/* Hero Carousel */}
-      <section className="relative h-[70vh] min-h-[460px] bg-charcoal overflow-hidden">
-        <img
-          src={SLIDES[slide].image}
-          alt={SLIDES[slide].title}
-          className="absolute inset-0 w-full h-full object-cover opacity-50"
-        />
+      <section className="relative h-[74vh] min-h-[480px] bg-charcoal overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={slide}
+            src={SLIDES[slide].image}
+            alt={SLIDES[slide].title}
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 0.45, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7 }}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </AnimatePresence>
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 h-full flex flex-col justify-center">
-          <div className="max-w-2xl">
+          <motion.div
+            key={`text-${slide}`}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="max-w-2xl"
+          >
             <p className="text-gold text-xs font-bold uppercase tracking-widest mb-3">
               Trading | Sourcing | Managed Manufacturing
             </p>
@@ -85,14 +110,16 @@ export default function Home() {
               >
                 Submit an RFQ
               </Link>
-              <Link
-                to="/products"
-                className="border border-white/40 text-white font-semibold text-sm px-6 py-3 rounded-md hover:bg-white/10 transition"
+              <a
+                href="/company-profile.pdf"
+                download
+                className="inline-flex items-center gap-2 border border-white/40 text-white font-semibold text-sm px-6 py-3 rounded-md hover:bg-white/10 transition"
               >
-                Explore Products
-              </Link>
+                <Download className="w-4 h-4" /> Company Profile
+              </a>
             </div>
-          </div>
+          </motion.div>
+
           <div className="absolute bottom-6 left-4 sm:left-6 flex items-center gap-2">
             <button
               type="button"
@@ -130,27 +157,35 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {WHY_CARDS.map((card) => {
+            {WHY_CARDS.map((card, i) => {
               const Icon = card.icon;
               return (
-                <div
+                <motion.div
                   key={card.title}
-                  className="bg-surface border-t-4 border-gold border-x border-b border-gray-200 rounded-md p-6"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  whileHover={{ y: -4 }}
+                  className="bg-surface border-t-4 border-gold border-x border-b border-gray-200 rounded-md p-6 shadow-sm"
                 >
-                  <div className="w-10 h-10 rounded-full bg-charcoal text-gold flex items-center justify-center mb-4">
+                  <div className="w-11 h-11 rounded-full bg-charcoal text-gold flex items-center justify-center mb-4">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-bold text-charcoal text-base mb-2">{card.title}</h3>
                   <p className="text-sm text-gray-600 leading-relaxed">{card.desc}</p>
-                </div>
+                </motion.div>
               );
             })}
           </div>
         </div>
       </section>
 
+      {/* Interactive 3D Cutaway EV Scooter */}
+      <InteractiveEVModel />
+
       {/* Product Categories Showcase */}
-      <section className="py-16 md:py-24 bg-surface border-y border-gray-200">
+      <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
@@ -170,59 +205,61 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {CATEGORIES.map((cat) => (
-              <Link
+            {CATEGORIES.map((cat, idx) => (
+              <motion.div
                 key={cat.slug}
-                to={`/products/${cat.slug}`}
-                className="group bg-white border border-gray-200 rounded-lg overflow-hidden hover:border-gold transition"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: (idx % 3) * 0.06 }}
               >
-                <div className="aspect-[4/3] overflow-hidden bg-gray-100">
-                  <img
-                    src={cat.image_url}
-                    alt={cat.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                  />
-                </div>
-                <div className="p-5">
-                  <p className="text-xs font-semibold text-gold uppercase tracking-wider">
-                    {cat.domain}
-                  </p>
-                  <h3 className="text-lg font-bold text-charcoal mt-1 group-hover:text-gold transition">
-                    {cat.name}
-                  </h3>
-                  <p className="text-sm text-gray-600 mt-1.5 line-clamp-2">{cat.description}</p>
-                </div>
-              </Link>
+                <Link
+                  to={`/products/${cat.slug}`}
+                  className="group block bg-surface border border-gray-200 rounded-lg overflow-hidden hover:border-gold hover:shadow-md transition h-full"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-gray-100">
+                    <img
+                      src={cat.image_url}
+                      alt={cat.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs font-semibold text-gold uppercase tracking-wider">
+                        {cat.domain}
+                      </p>
+                      <span className="text-[11px] font-bold text-gray-400">#{cat.number}</span>
+                    </div>
+                    <h3 className="text-lg font-bold text-charcoal mt-1 group-hover:text-gold transition">
+                      {cat.name}
+                    </h3>
+                    <p className="text-sm text-gray-600 mt-1.5 line-clamp-2">{cat.description}</p>
+                    <p className="mt-3 text-xs font-semibold text-charcoal inline-flex items-center gap-1 group-hover:text-gold">
+                      {cat.items.length} Products <ArrowRight className="w-3.5 h-3.5" />
+                    </p>
+                  </div>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Distribution Brands */}
-      <section className="py-14 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="mb-8">
-            <p className="text-gold text-xs font-bold uppercase tracking-widest mb-1">
-              DISTRIBUTION BRANDS
-            </p>
-            <h2 className="text-2xl font-extrabold text-charcoal">
-              Genuine Brands. Dependable Supply.
-            </h2>
-          </div>
-          <div className="flex flex-wrap gap-2.5">
-            {BRANDS.map((brand) => (
-              <span
-                key={brand}
-                className="px-4 py-2 text-sm font-medium bg-surface border border-gray-200 rounded-md text-charcoal"
-              >
-                {brand}
-              </span>
-            ))}
-          </div>
-          <p className="text-xs text-gray-500 mt-4">
-            All brand names are trademarks of their respective owners. Subject to availability and brand specifications.
+      {/* Auto-Scrolling Distribution Brands Slider */}
+      <section className="py-14 bg-surface border-y border-gray-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6">
+          <p className="text-gold text-xs font-bold uppercase tracking-widest mb-1">
+            DISTRIBUTION BRANDS
           </p>
+          <h2 className="text-2xl font-extrabold text-charcoal">
+            Genuine Brands. Dependable Supply.
+          </h2>
         </div>
+        <BrandMarquee />
+        <p className="max-w-7xl mx-auto px-4 sm:px-6 text-xs text-gray-500 mt-4">
+          All brand names are trademarks of their respective owners. Subject to availability and brand specifications.
+        </p>
       </section>
 
       {/* Segments Grid */}
@@ -241,13 +278,17 @@ export default function Home() {
               <Link
                 key={seg.slug}
                 to="/segments"
-                className="border border-gray-800 rounded-lg overflow-hidden hover:border-gold transition bg-charcoal-light"
+                className="group border border-gray-800 rounded-lg overflow-hidden hover:border-gold transition bg-charcoal-light"
               >
                 <div className="aspect-[16/9] overflow-hidden">
-                  <img src={seg.image} alt={seg.name} className="w-full h-full object-cover opacity-80" />
+                  <img
+                    src={seg.image}
+                    alt={seg.name}
+                    className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500"
+                  />
                 </div>
                 <div className="p-5">
-                  <h3 className="font-bold text-lg text-white">{seg.name}</h3>
+                  <h3 className="font-bold text-lg text-white group-hover:text-gold transition">{seg.name}</h3>
                   <p className="text-sm text-gray-400 mt-1">{seg.desc}</p>
                 </div>
               </Link>
@@ -302,7 +343,7 @@ export default function Home() {
               <Link
                 key={b.slug}
                 to="/blog"
-                className="bg-white border border-gray-200 rounded-lg p-6 hover:border-gold transition"
+                className="bg-white border border-gray-200 rounded-lg p-6 hover:border-gold hover:shadow-sm transition"
               >
                 <p className="text-xs text-gray-500 mb-2">{b.published_at}</p>
                 <h3 className="font-bold text-charcoal leading-snug mb-2">{b.title}</h3>

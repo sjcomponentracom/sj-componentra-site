@@ -1,6 +1,4 @@
--- SJ Componentra Private Limited - Complete Database Schema
--- Run this in Supabase SQL Editor
-
+-- SJ Componentra Private Limited - Complete Database Schema v4
 CREATE TABLE IF NOT EXISTS categories (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   slug TEXT UNIQUE NOT NULL,
@@ -69,7 +67,11 @@ CREATE TABLE IF NOT EXISTS keepalive_log (
 
 INSERT INTO keepalive_log (id) VALUES (1) ON CONFLICT (id) DO NOTHING;
 
--- Enable RLS
+INSERT INTO site_settings (key, value) VALUES
+  ('profile_pdf_url', '/company-profile.pdf'),
+  ('line_card_pdf_url', '/line-card.pdf')
+ON CONFLICT (key) DO NOTHING;
+
 ALTER TABLE categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE team_members ENABLE ROW LEVEL SECURITY;
@@ -78,7 +80,6 @@ ALTER TABLE rfq_inquiries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE keepalive_log ENABLE ROW LEVEL SECURITY;
 
--- Public read policies
 DROP POLICY IF EXISTS "Public read categories" ON categories;
 CREATE POLICY "Public read categories" ON categories FOR SELECT USING (true);
 DROP POLICY IF EXISTS "Public read products" ON products;
@@ -91,12 +92,9 @@ DROP POLICY IF EXISTS "Public read settings" ON site_settings;
 CREATE POLICY "Public read settings" ON site_settings FOR SELECT USING (true);
 DROP POLICY IF EXISTS "Public read keepalive" ON keepalive_log;
 CREATE POLICY "Public read keepalive" ON keepalive_log FOR SELECT USING (true);
-
--- Public insert for RFQ
 DROP POLICY IF EXISTS "Public insert rfq" ON rfq_inquiries;
 CREATE POLICY "Public insert rfq" ON rfq_inquiries FOR INSERT WITH CHECK (true);
 
--- Admin full access (authenticated)
 DROP POLICY IF EXISTS "Admin all categories" ON categories;
 CREATE POLICY "Admin all categories" ON categories FOR ALL TO authenticated USING (true) WITH CHECK (true);
 DROP POLICY IF EXISTS "Admin all products" ON products;
